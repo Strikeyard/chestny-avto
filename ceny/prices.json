@@ -1,7 +1,20 @@
 {
- "updated": 1795924100359,
+ "updated": 1795959095071,
  "parser": 2,
  "cars": [
+  {
+   "title": "BMW 320Li M",
+   "year": 2020,
+   "price": 3037000,
+   "chips": [
+    "2020",
+    "2.0T · 156 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2261f1a996d2d",
+   "mid": "mid.ffffbcbea42b1a2201a2261f1a996d2d",
+   "ts": 1795935902361
+  },
   {
    "title": "Octavia Combi",
    "year": 2019,
@@ -512,19 +525,6 @@
    "id": "midffffbcbea42b1a2201a0f66c823d3e3a",
    "mid": "mid.ffffbcbea42b1a2201a0f66c823d3e3a",
    "ts": 1790840701501
-  },
-  {
-   "title": "Mercedes-Benz A-Class",
-   "year": 2023,
-   "price": 2678000,
-   "chips": [
-    "2023",
-    "1.3 · 136 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a0f14b9f905ccc",
-   "mid": "mid.ffffbcbea42b1a2201a0f14b9f905ccc",
-   "ts": 1790754660240
   }
  ]
 }
