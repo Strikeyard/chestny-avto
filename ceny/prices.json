@@ -1,7 +1,20 @@
 {
- "updated": 1796009507197,
+ "updated": 1796053293572,
  "parser": 2,
  "cars": [
+  {
+   "title": "Mercedes-Benz C",
+   "year": 2021,
+   "price": 2995000,
+   "chips": [
+    "2021",
+    "1.5T · 156 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a22b49188f6ace",
+   "mid": "mid.ffffbcbea42b1a2201a22b49188f6ace",
+   "ts": 1796022540431
+  },
   {
    "title": "BMW 320Li M",
    "year": 2020,
@@ -512,19 +525,6 @@
    "id": "midffffbcbea42b1a2201a0fb860ed04cad",
    "mid": "mid.ffffbcbea42b1a2201a0fb860ed04cad",
    "ts": 1790926261968
-  },
-  {
-   "title": "Hyundai Elantra",
-   "year": 2023,
-   "price": 2074000,
-   "chips": [
-    "2023",
-    "1.5 · 115 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a0f66c823d3e3a",
-   "mid": "mid.ffffbcbea42b1a2201a0f66c823d3e3a",
-   "ts": 1790840701501
   }
  ]
 }
