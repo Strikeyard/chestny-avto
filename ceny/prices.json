@@ -1,7 +1,20 @@
 {
- "updated": 1796108450222,
+ "updated": 1796186375750,
  "parser": 2,
  "cars": [
+  {
+   "title": "Audi A3 Sportback",
+   "year": 2022,
+   "price": 2280962,
+   "chips": [
+    "2022",
+    "1.4T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a230740e56244e",
+   "mid": "mid.ffffbcbea42b1a2201a230740e56244e",
+   "ts": 1796109241942
+  },
   {
    "title": "Mercedes-Benz C",
    "year": 2021,
@@ -512,19 +525,6 @@
    "id": "midffffbcbea42b1a2201a105e5fef1533f",
    "mid": "mid.ffffbcbea42b1a2201a105e5fef1533f",
    "ts": 1791100321521
-  },
-  {
-   "title": "Chevrolet Cruze",
-   "year": 2023,
-   "price": 1597000,
-   "chips": [
-    "2023",
-    "гибрид · 1.5 · 113 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a0fb860ed04cad",
-   "mid": "mid.ffffbcbea42b1a2201a0fb860ed04cad",
-   "ts": 1790926261968
   }
  ]
 }
