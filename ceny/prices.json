@@ -1,7 +1,20 @@
 {
- "updated": 1796186375750,
+ "updated": 1796274804558,
  "parser": 2,
  "cars": [
+  {
+   "title": "Jetour Dasheng",
+   "year": 2023,
+   "price": 1746979,
+   "chips": [
+    "2023",
+    "1.5T · 147 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a235a0d2836a90",
+   "mid": "mid.ffffbcbea42b1a2201a235a0d2836a90",
+   "ts": 1796196061827
+  },
   {
    "title": "Audi A3 Sportback",
    "year": 2022,
