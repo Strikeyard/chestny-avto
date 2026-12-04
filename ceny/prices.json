@@ -1,7 +1,20 @@
 {
- "updated": 1796274804558,
+ "updated": 1796364322040,
  "parser": 2,
  "cars": [
+  {
+   "title": "Subaru Forester",
+   "year": 2021,
+   "price": 3132000,
+   "chips": [
+    "2021",
+    "2.0 · 154 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a23ac0c2380d1e",
+   "mid": "mid.ffffbcbea42b1a2201a23ac0c2380d1e",
+   "ts": 1796282040888
+  },
   {
    "title": "Jetour Dasheng",
    "year": 2023,
@@ -524,20 +537,6 @@
    "id": "midffffbcbea42b1a2201a1102e1fb64d33",
    "mid": "mid.ffffbcbea42b1a2201a1102e1fb64d33",
    "ts": 1791272820662
-  },
-  {
-   "title": "Nissan X-Trail",
-   "year": 2026,
-   "price": 2806000,
-   "chips": [
-    "2026",
-    "новая",
-    "2.0 · 151 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a105e5fef1533f",
-   "mid": "mid.ffffbcbea42b1a2201a105e5fef1533f",
-   "ts": 1791100321521
   }
  ]
 }
