@@ -1,7 +1,21 @@
 {
- "updated": 1796444892934,
+ "updated": 1796480945768,
  "parser": 2,
  "cars": [
+  {
+   "title": "JMC Fushun",
+   "year": 2025,
+   "price": 2293000,
+   "chips": [
+    "2025",
+    "новая",
+    "2.0T · 146 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a24500aee56947",
+   "mid": "mid.ffffbcbea42b1a2201a24500aee56947",
+   "ts": 1796454002405
+  },
   {
    "title": "Subaru Forester",
    "year": 2021,
@@ -524,19 +538,6 @@
    "id": "midffffbcbea42b1a2201a115498178721e",
    "mid": "mid.ffffbcbea42b1a2201a115498178721e",
    "ts": 1791358501240
-  },
-  {
-   "title": "Audi Q2L",
-   "year": 2022,
-   "price": 2375000,
-   "chips": [
-    "2022",
-    "1.4T · 150 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a1102e1fb64d33",
-   "mid": "mid.ffffbcbea42b1a2201a1102e1fb64d33",
-   "ts": 1791272820662
   }
  ]
 }
