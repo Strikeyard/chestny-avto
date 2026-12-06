@@ -1,5 +1,5 @@
 {
- "updated": 1796529638004,
+ "updated": 1796564416198,
  "parser": 2,
  "cars": [
   {
@@ -525,19 +525,6 @@
    "id": "midffffbcbea42b1a2201a11a7905de6dba",
    "mid": "mid.ffffbcbea42b1a2201a11a7905de6dba",
    "ts": 1791445501406
-  },
-  {
-   "title": "Kia K5",
-   "year": 2024,
-   "price": 3167939,
-   "chips": [
-    "2024",
-    "2.0 · 160 л.с."
-   ],
-   "country": "Корея",
-   "id": "midffffbcbea42b1a2201a115498178721e",
-   "mid": "mid.ffffbcbea42b1a2201a115498178721e",
-   "ts": 1791358501240
   }
  ]
 }
