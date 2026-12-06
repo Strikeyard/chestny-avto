@@ -22,4 +22,6 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+# Карта сайта для ИИ-ассистентов: https://chestny-avto.ru/llms.txt
+
 Sitemap: https://chestny-avto.ru/sitemap.xml
