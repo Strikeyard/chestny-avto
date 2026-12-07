@@ -1,7 +1,33 @@
 {
- "updated": 1796614575607,
+ "updated": 1796658019079,
  "parser": 2,
  "cars": [
+  {
+   "title": "Tank 300",
+   "year": 2024,
+   "price": 5450415,
+   "chips": [
+    "2024",
+    "2.0T · 220 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a251137a4f6454",
+   "mid": "mid.ffffbcbea42b1a2201a251137a4f6454",
+   "ts": 1796656560719
+  },
+  {
+   "title": "Renault Samsung XM3",
+   "year": 2022,
+   "price": 2050000,
+   "chips": [
+    "2022",
+    "1.3T · 152 л.с."
+   ],
+   "country": "Корея",
+   "id": "midffffbcbea42b1a2201a24f5c078e7eb1",
+   "mid": "mid.ffffbcbea42b1a2201a24f5c078e7eb1",
+   "ts": 1796627761038
+  },
   {
    "title": "JMC Fushun",
    "year": 2025,
@@ -512,19 +538,6 @@
    "id": "midffffbcbea42b1a2201a11f82fe810ee6",
    "mid": "mid.ffffbcbea42b1a2201a11f82fe810ee6",
    "ts": 1791530040961
-  },
-  {
-   "title": "Volkswagen Tharu",
-   "year": 2022,
-   "price": 2248000,
-   "chips": [
-    "2022",
-    "1.4T · 150 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a11a7905de6dba",
-   "mid": "mid.ffffbcbea42b1a2201a11a7905de6dba",
-   "ts": 1791445501406
   }
  ]
 }
