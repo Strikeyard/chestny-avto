@@ -1,7 +1,20 @@
 {
- "updated": 1796706571060,
+ "updated": 1796748703514,
  "parser": 2,
  "cars": [
+  {
+   "title": "Skoda Rapid",
+   "year": 2022,
+   "price": 1765345,
+   "chips": [
+    "2022",
+    "1.5 · 112 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2548c76bb4f13",
+   "mid": "mid.ffffbcbea42b1a2201a2548c76bb4f13",
+   "ts": 1796714821307
+  },
   {
    "title": "Tank 300",
    "year": 2024,
@@ -510,34 +523,6 @@
    "id": "midffffbcbea42b1a2201a129d70a837384",
    "mid": "mid.ffffbcbea42b1a2201a129d70a837384",
    "ts": 1791703321219
-  },
-  {
-   "title": "Mercedes-Benz GLC-Class",
-   "year": 2021,
-   "price": 5907033,
-   "chips": [
-    "2021",
-    "гибрид · 2.0 · 320 л.с.",
-    "автомат",
-    "полный"
-   ],
-   "country": "Корея",
-   "id": "midffffbcbea42b1a2201a1207e6d627a67",
-   "mid": "mid.ffffbcbea42b1a2201a1207e6d627a67",
-   "ts": 1791546518882
-  },
-  {
-   "title": "Wuling Jiachen",
-   "year": 2022,
-   "price": 1720000,
-   "chips": [
-    "2022",
-    "1.5 · 147 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a11f82fe810ee6",
-   "mid": "mid.ffffbcbea42b1a2201a11f82fe810ee6",
-   "ts": 1791530040961
   }
  ]
 }
