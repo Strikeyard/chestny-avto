@@ -1,7 +1,20 @@
 {
- "updated": 1796784266209,
+ "updated": 1796835530122,
  "parser": 2,
  "cars": [
+  {
+   "title": "Wuling Jiangen",
+   "year": 2022,
+   "price": 1718345,
+   "chips": [
+    "2022",
+    "1.5 · 147 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a259b59b6f495d",
+   "mid": "mid.ffffbcbea42b1a2201a259b59b6f495d",
+   "ts": 1796801403759
+  },
   {
    "title": "Skoda Rapid",
    "year": 2022,
