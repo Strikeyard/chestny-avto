@@ -1,7 +1,20 @@
 {
- "updated": 1796885836506,
+ "updated": 1796948427279,
  "parser": 2,
  "cars": [
+  {
+   "title": "BYD Yuan UP",
+   "year": 2024,
+   "price": 1870000,
+   "chips": [
+    "2024",
+    "электро · 95 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a25ef58f5a1e0b",
+   "mid": "mid.ffffbcbea42b1a2201a25ef58f5a1e0b",
+   "ts": 1796889481050
+  },
   {
    "title": "Wuling Jiangen",
    "year": 2022,
@@ -524,18 +537,6 @@
    "id": "midffffbcbea42b1a2201a12f0b242d5f63",
    "mid": "mid.ffffbcbea42b1a2201a12f0b242d5f63",
    "ts": 1791790621741
-  },
-  {
-   "title": "Changan Hunter K50",
-   "year": 2026,
-   "price": 4500000,
-   "chips": [
-    "2026"
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a129d70a837384",
-   "mid": "mid.ffffbcbea42b1a2201a129d70a837384",
-   "ts": 1791703321219
   }
  ]
 }
