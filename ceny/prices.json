@@ -1,7 +1,20 @@
 {
- "updated": 1796948427279,
+ "updated": 1797006716795,
  "parser": 2,
  "cars": [
+  {
+   "title": "Audi Q2L",
+   "year": 2022,
+   "price": 2261000,
+   "chips": [
+    "2022",
+    "1.4T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a263fcc94f30b4",
+   "mid": "mid.ffffbcbea42b1a2201a263fcc94f30b4",
+   "ts": 1796973840719
+  },
   {
    "title": "BYD Yuan UP",
    "year": 2024,
@@ -522,21 +535,6 @@
    "id": "midffffbcbea42b1a2201a13e6afc820be0",
    "mid": "mid.ffffbcbea42b1a2201a13e6afc820be0",
    "ts": 1792048561282
-  },
-  {
-   "title": "Mazda 3 Angkesaila",
-   "year": 2022,
-   "price": 2318000,
-   "chips": [
-    "2022",
-    "2.0 · 158 л.с.",
-    "автомат",
-    "передний"
-   ],
-   "country": "Корея",
-   "id": "midffffbcbea42b1a2201a12f0b242d5f63",
-   "mid": "mid.ffffbcbea42b1a2201a12f0b242d5f63",
-   "ts": 1791790621741
   }
  ]
 }
