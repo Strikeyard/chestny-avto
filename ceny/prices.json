@@ -1,7 +1,20 @@
 {
- "updated": 1797124676303,
+ "updated": 1797178271580,
  "parser": 2,
  "cars": [
+  {
+   "title": "Haval M6 Plus",
+   "year": 2023,
+   "price": 1715000,
+   "chips": [
+    "2023",
+    "1.5T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a26eb58af3717b",
+   "mid": "mid.ffffbcbea42b1a2201a26eb58af3717b",
+   "ts": 1797153721075
+  },
   {
    "title": "Audi Q2L",
    "year": 2022,
