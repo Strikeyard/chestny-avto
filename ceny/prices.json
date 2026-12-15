@@ -1,7 +1,20 @@
 {
- "updated": 1797229902401,
+ "updated": 1797306468710,
  "parser": 2,
  "cars": [
+  {
+   "title": "Hyundai Santa Fe",
+   "year": 2023,
+   "price": 5130000,
+   "chips": [
+    "2023",
+    "гибрид · 1.6T · 200 л.с."
+   ],
+   "country": "Корея",
+   "id": "midffffbcbea42b1a2201a27384f1476f32",
+   "mid": "mid.ffffbcbea42b1a2201a27384f1476f32",
+   "ts": 1797234422087
+  },
   {
    "title": "Haval M6 Plus",
    "year": 2023,
@@ -532,22 +545,6 @@
    "id": "midffffbcbea42b1a2201a143aea60c16b2",
    "mid": "mid.ffffbcbea42b1a2201a143aea60c16b2",
    "ts": 1792136881676
-  },
-  {
-   "title": "Volkswagen Tharu XR",
-   "year": 2026,
-   "price": 2378000,
-   "chips": [
-    "2026",
-    "новая",
-    "1.5 · 110 л.с.",
-    "автомат",
-    "передний"
-   ],
-   "country": "Корея",
-   "id": "midffffbcbea42b1a2201a13e6afc820be0",
-   "mid": "mid.ffffbcbea42b1a2201a13e6afc820be0",
-   "ts": 1792048561282
   }
  ]
 }
