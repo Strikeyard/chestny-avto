@@ -1,7 +1,20 @@
 {
- "updated": 1797381051906,
+ "updated": 1797424303896,
  "parser": 2,
  "cars": [
+  {
+   "title": "Volkswagen Sagitar",
+   "year": 2022,
+   "price": 1945000,
+   "chips": [
+    "2022",
+    "1.4 · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a27d1a8bdf60dd",
+   "mid": "mid.ffffbcbea42b1a2201a27d1a8bdf60dd",
+   "ts": 1797395221471
+  },
   {
    "title": "GAC Trumpchi GS4",
    "year": 2022,
