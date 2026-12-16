@@ -1,7 +1,20 @@
 {
- "updated": 1797306468710,
+ "updated": 1797381051906,
  "parser": 2,
  "cars": [
+  {
+   "title": "GAC Trumpchi GS4",
+   "year": 2022,
+   "price": 2105000,
+   "chips": [
+    "2022",
+    "1.5T · 159 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a277ef9b0f2e9f",
+   "mid": "mid.ffffbcbea42b1a2201a277ef9b0f2e9f",
+   "ts": 1797308521231
+  },
   {
    "title": "Hyundai Santa Fe",
    "year": 2023,
@@ -532,19 +545,6 @@
    "id": "midffffbcbea42b1a2201a15309edc3022d",
    "mid": "mid.ffffbcbea42b1a2201a15309edc3022d",
    "ts": 1792394522051
-  },
-  {
-   "title": "Kia KX1 Sunroof",
-   "year": 0,
-   "price": 1790000,
-   "chips": [
-    "новая",
-    "1.4 · 100 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a143aea60c16b2",
-   "mid": "mid.ffffbcbea42b1a2201a143aea60c16b2",
-   "ts": 1792136881676
   }
  ]
 }
