@@ -1,7 +1,20 @@
 {
- "updated": 1797474694472,
+ "updated": 1797501798702,
  "parser": 2,
  "cars": [
+  {
+   "title": "Nissan Sylphy",
+   "year": 2022,
+   "price": 1923000,
+   "chips": [
+    "2022",
+    "1.6 · 135 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a28243a87a258c",
+   "mid": "mid.ffffbcbea42b1a2201a28243a87a258c",
+   "ts": 1797481801850
+  },
   {
    "title": "Volkswagen Sagitar",
    "year": 2022,
