@@ -1,5 +1,5 @@
 {
- "updated": 1797557486186,
+ "updated": 1797582427560,
  "parser": 2,
  "cars": [
   {
@@ -558,19 +558,6 @@
    "id": "midffffbcbea42b1a2201a158379e197f06",
    "mid": "mid.ffffbcbea42b1a2201a158379e197f06",
    "ts": 1792481402393
-  },
-  {
-   "title": "Mazda CX-50 Xingye",
-   "year": 2023,
-   "price": 3150000,
-   "chips": [
-    "2023",
-    "2.0 · 155 л.с."
-   ],
-   "country": "Корея",
-   "id": "midffffbcbea42b1a2201a15309edc3022d",
-   "mid": "mid.ffffbcbea42b1a2201a15309edc3022d",
-   "ts": 1792394522051
   }
  ]
 }
