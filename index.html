@@ -545,6 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <form class="qform callme" novalidate>
         <div class="cm-body">
           <h3>Куда вам перезвонить?</h3>
+          <input name="name" type="text" aria-label="Ваше имя" placeholder="Как вас зовут?" autocomplete="name" required>
           <input name="phone" type="tel" aria-label="Телефон" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel" required>
           <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
           <label class="qnote cm-check"><input type="checkbox" name="consent"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. Подробнее — в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
@@ -837,8 +838,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <form id="lead" class="reveal callme" novalidate>
       <div class="cm-body">
         <h3>Оставить заявку</h3>
-        <p style="color:var(--muted);margin-bottom:10px">Только телефон — перезвоним и всё уточним сами.</p>
+        <p style="color:var(--muted);margin-bottom:10px">Имя и телефон — перезвоним и всё уточним сами.</p>
         <div style="display:grid;gap:14px">
+          <input name="name" type="text" aria-label="Ваше имя" placeholder="Как вас зовут?" autocomplete="name" required>
           <input name="phone" type="tel" aria-label="Телефон" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel" required>
           <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
           <label class="qnote cm-check"><input type="checkbox" name="consent"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. Подробнее — в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
@@ -1025,24 +1027,32 @@ document.querySelectorAll('input[type=tel]').forEach(inp=>{
 
 // Заявка в один шаг: телефон сразу уходит Алексею в MAX через функцию Yandex Cloud (tools/partner-form)
 const API_URL='https://functions.yandexcloud.net/d4ef4c0ikv4mopvsp2co';
-document.querySelectorAll('form.callme').forEach(f=>f.addEventListener('submit',async e=>{
+document.querySelectorAll('form.callme').forEach(f=>{
+  const t0=Date.now(); // антиспам: живой человек не заполняет форму мгновенно
+  f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const btn=f.querySelector('button[type=submit]'),phone=f.phone.value.trim();
-  if(phone.replace(/\D/g,'').length!==11){f.phone.focus();say('Проверьте номер телефона');return}
+  const btn=f.querySelector('button[type=submit]'),phone=f.phone.value.trim(),nm=f.querySelector('input[name=name]').value.trim();
+  if(nm.length<2||!/[А-Яа-яЁёA-Za-z]/.test(nm)){f.querySelector('input[name=name]').focus();say('Напишите, как вас зовут');return}
+  const digits=phone.replace(/\D/g,''),nat=digits.slice(-10);
+  if(digits.length!==11||nat[0]!=='9'){f.phone.focus();say('Нужен мобильный номер: +7 9__ ___-__-__');return}
+  // заведомо ложные номера: одна цифра, последовательности, одни нули
+  if(/^(\d)\1{9}$/.test(nat)||'01234567890123456789'.includes(nat)||'98765432109876543210'.includes(nat)||/^9?0{9}$/.test(nat)){f.phone.focus();say('Похоже, в номере опечатка — проверьте, пожалуйста');return}
   if(!f.consent.checked){f.consent.focus();say('Отметьте согласие на обработку данных');return}
+  if(Date.now()-t0<3000){f.classList.add('ok');return} // бот: показываем «принято», но ничего не отправляем
   if(btn.disabled)return;btn.disabled=true;
   const where=f.id==='lead'?'низ главной':'блок «Подбор»';
   let ok=false;
   try{
     // text/plain: браузер не делает лишний предварительный запрос к функции
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({
-      kind:'anketa',site:f.site.value,consent:true,phone,name:'не спрашивали',car:'Перезвонить — заявка с сайта',source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
+      kind:'anketa',site:f.site.value,consent:true,phone,name:nm,car:'Перезвонить — заявка с сайта',source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
     const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok;
   }catch(_){}
   btn.disabled=false;
-  if(!ok)f.querySelector('.cm-wa').href='https://wa.me/79198731668?text='+encodeURIComponent('Здравствуйте! Перезвоните мне, пожалуйста, по подбору авто: '+phone);
+  if(!ok)f.querySelector('.cm-wa').href='https://wa.me/79198731668?text='+encodeURIComponent('Здравствуйте! Меня зовут '+nm+'. Перезвоните мне, пожалуйста, по подбору авто: '+phone);
   f.classList.add(ok?'ok':'fail');
-}));
+  });
+});
 </script>
 <script src="/js/consent.js"></script>
 </body>
