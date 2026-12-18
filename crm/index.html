@@ -457,6 +457,12 @@ label.f textarea { min-height: 70px; resize: vertical; }
         <div class="hint" id="pLinkT" style="overflow-wrap:anywhere"></div>
         <div class="row-btns"><button class="btn ghost small" type="button" id="pLink">Скопировать ссылку</button><button class="btn ghost small" type="button" id="pMsg">Скопировать сообщение партнёру</button></div>
       </div>
+      <div class="nudge wide" id="pLkBox" hidden>
+        <div class="nudge-t">Кабинет партнёра</div>
+        <div class="hint">По этой ссылке партнёр видит переходы по своей ссылке, свои заявки и выплаты. Она секретная: присылайте только самому партнёру.</div>
+        <div class="hint" id="pLkT" style="overflow-wrap:anywhere"></div>
+        <div class="row-btns"><button class="btn ghost small" type="button" id="pLk">Скопировать ссылку кабинета</button><button class="btn ghost small" type="button" id="pLkNew">Перевыпустить</button></div>
+      </div>
       <div class="err wide" id="pErr" hidden></div>
       <div class="actions wide">
         <button class="btn danger" type="button" id="pDel">Удалить</button>
@@ -896,6 +902,9 @@ label.f textarea { min-height: 70px; resize: vertical; }
     $("pLinkBox").hidden = !p;
     if (p) $("pLinkT").textContent = partnerLink(p);
     $("pLink").textContent = "Скопировать ссылку"; $("pMsg").textContent = "Скопировать сообщение партнёру";
+    state.pLkConfirm = false;
+    $("pLkBox").hidden = !p;
+    if (p) renderLk(p);
     $("pDel").hidden = !p; $("pDel").textContent = "Удалить";
     $("pErr").hidden = true;
     $("pSave").disabled = !state.canWrite; $("pDel").disabled = !state.canWrite;
@@ -917,6 +926,37 @@ label.f textarea { min-height: 70px; resize: vertical; }
   }
   $("pLink").onclick = function () { if (state.pEditing) copyBtn($("pLink"), partnerLink(state.pEditing)); };
   $("pMsg").onclick = function () { if (state.pEditing) copyBtn($("pMsg"), partnerMsg(state.pEditing)); };
+  // Кабинет партнёра: секретная ссылка /lk/?p=<id>&k=<ключ>, ключ хранится в карточке (поле lk)
+  function lkLink(p) { return "https://chestny-avto.ru/lk/?p=" + encodeURIComponent(p.id) + "&k=" + encodeURIComponent(p.lk || ""); }
+  function newLkKey() {
+    var a = new Uint8Array(8);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function renderLk(p) {
+    $("pLkT").textContent = p.lk ? lkLink(p) : "Ссылка ещё не создана.";
+    $("pLk").textContent = p.lk ? "Скопировать ссылку кабинета" : "Создать ссылку кабинета";
+    $("pLkNew").hidden = !p.lk;
+    $("pLkNew").textContent = "Перевыпустить";
+  }
+  function saveLk(p, key, after) {
+    partCol.doc(p.id).update({ lk: key, updatedAt: new Date().toISOString() }).then(function () {
+      p.lk = key; renderLk(p); after();
+    }, function () { pErr("Не получилось сохранить ключ кабинета. Проверьте интернет и нажмите ещё раз."); });
+  }
+  $("pLk").onclick = function () {
+    var p = state.pEditing; if (!p || !partCol) return;
+    if (p.lk) return copyBtn($("pLk"), lkLink(p));
+    $("pLk").disabled = true;
+    saveLk(p, newLkKey(), function () { $("pLk").disabled = false; copyBtn($("pLk"), lkLink(p)); });
+    setTimeout(function () { $("pLk").disabled = false; }, 3000);
+  };
+  $("pLkNew").onclick = function () {
+    var p = state.pEditing; if (!p || !partCol) return;
+    if (!state.pLkConfirm) { state.pLkConfirm = true; $("pLkNew").textContent = "Точно? Старая ссылка перестанет работать"; return; }
+    state.pLkConfirm = false;
+    saveLk(p, newLkKey(), function () { copyBtn($("pLkNew"), lkLink(p)); $("pLkNew").textContent = "Скопировано"; });
+  };
   function closePartner() { $("pscrim").hidden = true; state.pEditing = null; }
   function pErr(t) { $("pErr").textContent = t; $("pErr").hidden = false; }
   $("pAddBtn").onclick = function () { openPartner(null); };

@@ -248,6 +248,8 @@ $('partner').value=ls.get('partnerName');$('surname').value=ls.get('partnerSurna
 const pidRaw=new URLSearchParams(location.search).get('p')||'';
 const PID=/^[A-Za-z0-9_-]{1,40}$/.test(pidRaw)?pidRaw:ls.get('partnerId');
 if(PID)ls.set('partnerId',PID);
+// Переход по личной ссылке: считаем для кабинета партнёра (без заявки и уведомлений)
+if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // Два режима: передать клиента (30 000 ₽) или пригласить партнёра (5 000 ₽ за его клиентов)
 const MODES={
   lead:{title:'Шаг 1: передайте контакт',name:'Имя знакомого',namePh:'Кому нужна машина',phone:'Телефон знакомого',car:true,

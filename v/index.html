@@ -149,6 +149,8 @@ const pidRaw=new URLSearchParams(location.search).get('p')||'';
 const ls={get(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const PID=/^[A-Za-z0-9_-]{1,40}$/.test(pidRaw)?pidRaw:ls.get('partnerId');
 if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block'}
+// Переход по личной ссылке: считаем для кабинета партнёра (без заявки и уведомлений)
+if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // «Хочу машину» — открываем мини-форму; «Хочу зарабатывать» — на партнёрскую страницу /z с той же меткой
 $('toCar').addEventListener('click',()=>{
   $('formBox').hidden=false;$('toCar').setAttribute('aria-pressed','true');
@@ -185,7 +187,7 @@ $('f').addEventListener('submit',async e=>{
   try{
     // text/plain: браузер не делает лишний предварительный запрос к функции
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({
-      kind:'anketa',name:$('name').value.trim(),phone:$('phone').value,car:$('car').value.trim()||'Подобрать',
+      kind:'anketa',pid:PID||'',name:$('name').value.trim(),phone:$('phone').value,car:$('car').value.trim()||'Подобрать',
       budget:budget(),source:PID?'По ссылке партнёра: '+PID:'Страница-развилка /v',
       site:$('site').value,consent:$('consent').checked})});
     const data=await r.json().catch(()=>({}));

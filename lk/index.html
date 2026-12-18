@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет партнёра — Честный автомобиль</title>
+<meta name="description" content="Личный кабинет партнёра «Честного автомобиля»: переходы по ссылке, заявки и выплаты.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#121417;--card:#1C2026;--card2:#232831;--line:#2A3039;--accent:#FF7A1A;--on:#121417;--text:#fff;--muted:#A9B0BA;--err:#FF6B6B;--money:#3DE56F;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.42;font-size:17px;overflow-x:hidden}
+main{max-width:560px;margin:0 auto;padding-bottom:44px}
+h1,h2{font-weight:900;letter-spacing:-.02em}
+.hero{position:relative;padding:56px 16px 20px;overflow:hidden;background:radial-gradient(90% 60% at 50% 0%,rgba(255,122,26,.22),transparent 70%)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;margin-bottom:16px}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+h1{font-size:28px;line-height:1.12}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin-top:8px;font-size:15px}
+.wrap{padding:0 16px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:18px 16px;margin-top:16px}
+.box h2{font-size:19px;line-height:1.15;margin-bottom:10px}
+.linkline{display:flex;gap:8px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;word-break:break-all}
+.linkline b{color:var(--accent);font-weight:700}
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button.cp{flex:1;min-width:150px;background:var(--accent);color:var(--on);border:0;border-radius:999px;padding:13px 10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
+button.cp:active{transform:scale(.98)}
+button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center}
+.tile b{display:block;color:var(--accent);font-size:23px;font-weight:900;line-height:1.1}
+.tile.money b{color:var(--money)}
+.tile span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.25}
+.row{display:flex;gap:10px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .who{flex:1;min-width:0}
+.row .who b{display:block;font-size:16px}
+.row .who small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.row .who a{color:var(--text);text-decoration:none}
+.pill{flex:none;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--card2);color:var(--muted);white-space:nowrap}
+.pill.hot{background:rgba(255,122,26,.16);color:var(--accent)}
+.pill.ok{background:rgba(61,229,111,.16);color:var(--money)}
+.amt{flex:none;font-weight:900;font-size:17px;color:var(--money);white-space:nowrap}
+.amt.wait{color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;padding:6px 2px}
+.note{margin:16px 4px 0;color:var(--muted);font-size:13px;text-align:center;line-height:1.45}
+.note a{color:var(--text)}
+.state{text-align:center;color:var(--muted);padding:60px 20px;font-size:16px}
+.state b{color:var(--err);display:block;margin-bottom:8px;font-size:18px}
+.state a{color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="logo"><i></i>Честный автомобиль</div>
+    <h1>Кабинет <span>партнёра</span></h1>
+    <p class="sub" id="hello">Загружаем ваши данные…</p>
+  </div>
+  <div class="wrap" id="app" hidden>
+    <div class="box">
+      <h2>Ваша личная ссылка</h2>
+      <div class="linkline">Для рассылки: <b id="myLink"></b></div>
+      <div class="btnrow">
+        <button class="cp" id="copyLink" type="button">Скопировать ссылку</button>
+        <button class="cp ghost" id="copyMsg" type="button">Скопировать текст для чатов</button>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="box">
+      <h2>Заявки по вашей ссылке</h2>
+      <div id="leads"></div>
+    </div>
+
+    <div class="box">
+      <h2>Выплаты</h2>
+      <div id="pays"></div>
+    </div>
+
+    <p class="note">Выплата — через 1–2 дня после выкупа машины. Вопросы — <a href="https://chestny-avto.ru/w">напишите Алексею</a>.</p>
+  </div>
+  <div class="state" id="fail" hidden></div>
+</main>
+<script>
+const API_URL='https://functions.yandexcloud.net/d4ef4c0ikv4mopvsp2co';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const PID=q.get('p')||'',KEY=q.get('k')||'';
+const STAGE={new:'Новая',anketa_sent:'Анкета отправлена',anketa_done:'Анкета заполнена',options:'Варианты отправлены',thinking:'Думает',deposit:'Задаток',bought:'Выкуплена',transit:'В пути',delivered:'Выдана',lost:'Отказ'};
+const HOT=['deposit','bought','transit','delivered'];
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=iso=>{if(!iso)return'';const[y,m,d]=iso.slice(0,10).split('-');return d+'.'+m+'.'+y};
+function fail(html){$('app').hidden=true;$('fail').hidden=false;$('fail').innerHTML=html;$('hello').textContent='Не получилось открыть кабинет'}
+function copy(btn,text){
+  const done=()=>{const t=btn.textContent;btn.textContent='Скопировано ✓';setTimeout(()=>btn.textContent=t,2000)};
+  try{navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Выделите и скопируйте вручную'})}catch(_){btn.textContent='Выделите и скопируйте вручную'}
+}
+if(!/^[A-Za-z0-9_-]{1,40}$/.test(PID)||!KEY){
+  fail('<b>Ссылка неполная</b>Откройте ту ссылку, которую прислал Алексей, или попросите новую.');
+}else{
+  fetch(API_URL+'?action=lk',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({p:PID,k:KEY})})
+    .then(r=>r.json().then(d=>({ok:r.ok,d})))
+    .then(({ok,d})=>{
+      if(!ok||!d.ok)return fail('<b>'+esc(d.error||'Кабинет временно недоступен')+'</b>Попробуйте обновить страницу через минуту.');
+      render(d);
+    })
+    .catch(()=>fail('<b>Нет связи</b>Проверьте интернет и <a href="">обновите страницу</a>.'));
+}
+function render(d){
+  const first=esc((d.name||'').split(' ')[0]||'партнёр');
+  $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
+  const link='https://chestny-avto.ru/v/?p='+PID;
+  $('myLink').textContent=link.replace('https://','');
+  $('copyLink').onclick=()=>copy($('copyLink'),link);
+  $('copyMsg').onclick=()=>copy($('copyMsg'),
+    (first!=='партнёр'?first+' на связи. ':'')+'Если вы или ваши знакомые думаете о новой машине — мои знакомые из «Честного автомобиля» привозят из Китая и Кореи под ключ, дешевле, чем у дилера. Растаможка, доставка и документы на них. Оставьте заявку по моей ссылке, посчитают под ваш бюджет сегодня: '+link);
+  const bought=d.payouts.items.filter(x=>x.level===1).length;
+  const tiles=[
+    [d.clicks.total,'переходов всего',0],[d.clicks.d7,'за 7 дней',0],[d.clicks.d30,'за 30 дней',0],
+    [d.leads.length,'заявок',0],[bought,'выкуплено',0],[rub(d.payouts.due),'к выплате',1],[rub(d.payouts.paid),'выплачено',1]
+  ];
+  $('tiles').innerHTML=tiles.map(t=>'<div class="tile'+(t[2]?' money':'')+'"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join('');
+  $('tiles').style.gridTemplateColumns='repeat(3,1fr)';
+  $('leads').innerHTML=d.leads.length?d.leads.map(l=>{
+    const st=STAGE[l.stage]||l.stage;
+    const cls=st==='Отказ'?'':(HOT.includes(l.stage)?'pill ok':'pill hot');
+    return '<div class="row"><div class="who"><b>'+esc(l.name||'Без имени')+'</b>'+
+      '<small><a href="tel:'+esc(l.contact)+'">'+esc(l.contact)+'</a>'+(l.car?' · '+esc(l.car):'')+' · '+day(l.createdAt)+'</small></div>'+
+      '<span class="pill '+cls+'">'+st+'</span></div>';
+  }).join(''):'<div class="empty">Заявок по ссылке пока нет — отправьте её в свои чаты, и они появятся здесь.</div>';
+  $('pays').innerHTML=d.payouts.items.length?d.payouts.items.map(x=>
+    '<div class="row"><div class="who"><b>'+esc(x.client)+'</b><small>'+(x.level===2?'Второй уровень · партнёр '+esc(x.via||''):'За выкупленную машину')+
+    ' · '+day(x.boughtAt)+'</small></div><span class="amt'+(x.paidAt?'':' wait')+'">'+rub(x.amount)+'</span>'+
+    '<span class="pill '+(x.paidAt?'ok':'hot')+'">'+(x.paidAt?'Выплачено '+day(x.paidAt):'К выплате')+'</span></div>'
+  ).join(''):'<div class="empty">Выплат пока нет. Как только у клиента по вашей ссылке выкупят машину — здесь появятся 30 000 ₽.</div>';
+  $('app').hidden=false;
+}
+</script>
+</body>
+</html>
