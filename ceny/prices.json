@@ -1,5 +1,5 @@
 {
- "updated": 1797661626889,
+ "updated": 1797686542779,
  "parser": 2,
  "cars": [
   {
@@ -545,19 +545,6 @@
    "id": "midffffbcbea42b1a2201a162777d813777",
    "mid": "mid.ffffbcbea42b1a2201a162777d813777",
    "ts": 1792653360513
-  },
-  {
-   "title": "Audi Q3",
-   "year": 2023,
-   "price": 2924000,
-   "chips": [
-    "2023",
-    "1.4T · 150 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a158379e197f06",
-   "mid": "mid.ffffbcbea42b1a2201a158379e197f06",
-   "ts": 1792481402393
   }
  ]
 }
