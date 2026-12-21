@@ -1,7 +1,33 @@
 {
- "updated": 1797832388404,
+ "updated": 1797867899833,
  "parser": 2,
  "cars": [
+  {
+   "title": "OCTAVIA PRO",
+   "year": 2022,
+   "price": 2339000,
+   "chips": [
+    "2022",
+    "1.4T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a298a285ed56be",
+   "mid": "mid.ffffbcbea42b1a2201a298a285ed56be",
+   "ts": 1797857117677
+  },
+  {
+   "title": "Toyota Levin",
+   "year": 2022,
+   "price": 1536853,
+   "chips": [
+    "2022",
+    "1.2T · 116 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2980ebe782896",
+   "mid": "mid.ffffbcbea42b1a2201a2980ebe782896",
+   "ts": 1797847432824
+  },
   {
    "title": "Nissan Sylphy",
    "year": 2022,
@@ -531,20 +557,6 @@
    "id": "midffffbcbea42b1a2201a1772d51cc251f",
    "mid": "mid.ffffbcbea42b1a2201a1772d51cc251f",
    "ts": 1793000821196
-  },
-  {
-   "title": "Haval M6",
-   "year": 2023,
-   "price": 1723000,
-   "chips": [
-    "2023",
-    "новая",
-    "1.5T · 143 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a162777d813777",
-   "mid": "mid.ffffbcbea42b1a2201a162777d813777",
-   "ts": 1792653360513
   }
  ]
 }
