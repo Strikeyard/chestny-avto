@@ -85,7 +85,7 @@ label.ok a{color:var(--text)}
 
       <form id="loginForm" novalidate>
         <label class="f">Ваш телефон
-          <input type="tel" id="lPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+          <input type="tel" id="lPhone" autocomplete="tel" placeholder="+7 (900) 123-45-67">
         </label>
         <label class="f">Пароль
           <input type="password" id="lPass" autocomplete="current-password" placeholder="Ваш пароль">
@@ -100,7 +100,7 @@ label.ok a{color:var(--text)}
           <input type="text" id="rName" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться">
         </label>
         <label class="f">Ваш телефон
-          <input type="tel" id="rPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+          <input type="tel" id="rPhone" autocomplete="tel" placeholder="+7 (900) 123-45-67">
         </label>
         <label class="f">Придумайте пароль
           <input type="password" id="rPass" autocomplete="new-password" placeholder="От 6 символов">
@@ -115,7 +115,7 @@ label.ok a{color:var(--text)}
       <form id="resetForm" hidden novalidate>
         <p class="sub" style="margin:0 0 6px">Введите телефон, с которым регистрировались, — Алексей получит запрос и пришлёт вам ссылку для входа.</p>
         <label class="f">Ваш телефон
-          <input type="tel" id="xPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+          <input type="tel" id="xPhone" autocomplete="tel" placeholder="+7 (900) 123-45-67">
         </label>
         <div class="err" id="xErr"></div>
         <div class="okmsg" id="xOk"></div>
@@ -188,6 +188,26 @@ function copy(btn,text){
 }
 function saveAuth(){try{localStorage.setItem('lkAuth',JSON.stringify({p:PID,k:KEY}))}catch(_){/* приватный режим */}}
 function clearAuth(){try{localStorage.removeItem('lkAuth')}catch(_){}}
+
+// Единый формат телефона: +7 (900) 123-45-67; введённая 8 превращается в +7
+function maskPhone(input){
+  input.addEventListener('focus',()=>{if(!input.value)input.value='+7 ('});
+  input.addEventListener('blur',()=>{if(input.value.replace(/\D/g,'').length<2)input.value=''});
+  input.addEventListener('input',()=>{
+    let d=input.value.replace(/\D/g,'');
+    if(d.startsWith('8'))d='7'+d.slice(1);
+    if(d&&d[0]!=='7')d='7'+d;
+    d=d.slice(0,11);
+    let out='';
+    if(d.length)out='+7';
+    if(d.length>1)out+=' ('+d.slice(1,4);
+    if(d.length>=5)out+=') '+d.slice(4,7);
+    if(d.length>=8)out+='-'+d.slice(7,9);
+    if(d.length>=10)out+='-'+d.slice(9,11);
+    input.value=out;
+  });
+}
+maskPhone($('lPhone'));maskPhone($('rPhone'));maskPhone($('xPhone'));
 
 // Вход по ссылке (?p=…&k=…) запоминается; без ссылки — пробуем сохранённый вход
 if(PID&&/^[A-Za-z0-9_-]{1,40}$/.test(PID)&&KEY){saveAuth()}
