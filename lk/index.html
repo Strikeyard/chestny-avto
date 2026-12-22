@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет партнёра — Честный автомобиль</title>
-<meta name="description" content="Личный кабинет партнёра «Честного автомобиля»: переходы по ссылке, заявки и выплаты.">
+<meta name="description" content="Личный кабинет партнёра «Честного автомобиля»: регистрация, переходы по ссылке, заявки и выплаты.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121417">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FF7A1A'/%3E%3C/svg%3E">
@@ -29,6 +29,7 @@ h1 span{color:var(--accent)}
 .btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 button.cp{flex:1;min-width:150px;background:var(--accent);color:var(--on);border:0;border-radius:999px;padding:13px 10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
 button.cp:active{transform:scale(.98)}
+button.cp:disabled{opacity:.55;cursor:default}
 button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center}
@@ -52,6 +53,19 @@ button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0
 .state{text-align:center;color:var(--muted);padding:60px 20px;font-size:16px}
 .state b{color:var(--err);display:block;margin-bottom:8px;font-size:18px}
 .state a{color:var(--text)}
+.tabs{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:15px;padding:9px 6px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--on)}
+label.f{display:block;margin:10px 0;color:var(--muted);font-size:14px}
+label.f input{display:block;width:100%;margin-top:5px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit;font-size:16px}
+label.f input:focus{outline:0;border-color:var(--accent)}
+label.ok{display:flex;gap:9px;align-items:flex-start;margin:12px 0;color:var(--muted);font-size:13px;line-height:1.4}
+label.ok input{margin-top:3px;accent-color:var(--accent)}
+label.ok a{color:var(--text)}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:6px 2px 0}
+.okmsg{color:var(--money);font-size:14px;min-height:20px;margin:6px 2px 0}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px 0 0}
+.big{font-size:16px;padding:14px 10px}
 </style>
 </head>
 <body>
@@ -61,6 +75,57 @@ button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0
     <h1>Кабинет <span>партнёра</span></h1>
     <p class="sub" id="hello">Загружаем ваши данные…</p>
   </div>
+
+  <div class="wrap" id="auth" hidden>
+    <div class="box">
+      <div class="tabs" id="tabs">
+        <button type="button" id="tabLogin" class="on">Войти</button>
+        <button type="button" id="tabReg">Регистрация</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label class="f">Ваш телефон
+          <input type="tel" id="lPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+        </label>
+        <label class="f">Пароль
+          <input type="password" id="lPass" autocomplete="current-password" placeholder="Ваш пароль">
+        </label>
+        <div class="err" id="lErr"></div>
+        <div class="btnrow"><button class="cp big" id="lGo" type="submit">Войти</button></div>
+        <button type="button" class="linkbtn" id="toReset">Забыли пароль?</button>
+      </form>
+
+      <form id="regForm" hidden novalidate>
+        <label class="f">Ваше имя
+          <input type="text" id="rName" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться">
+        </label>
+        <label class="f">Ваш телефон
+          <input type="tel" id="rPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+        </label>
+        <label class="f">Придумайте пароль
+          <input type="password" id="rPass" autocomplete="new-password" placeholder="От 6 символов">
+        </label>
+        <label class="ok"><input type="checkbox" id="rYes">
+          <span>Согласен на обработку персональных данных по <a href="/privacy.html" target="_blank">политике конфиденциальности</a></span>
+        </label>
+        <div class="err" id="rErr"></div>
+        <div class="btnrow"><button class="cp big" id="rGo" type="submit">Стать партнёром</button></div>
+      </form>
+
+      <form id="resetForm" hidden novalidate>
+        <p class="sub" style="margin:0 0 6px">Введите телефон, с которым регистрировались, — Алексей получит запрос и пришлёт вам ссылку для входа.</p>
+        <label class="f">Ваш телефон
+          <input type="tel" id="xPhone" autocomplete="tel" placeholder="+7 900 123-45-67">
+        </label>
+        <div class="err" id="xErr"></div>
+        <div class="okmsg" id="xOk"></div>
+        <div class="btnrow"><button class="cp big" id="xGo" type="submit">Восстановить доступ</button></div>
+        <button type="button" class="linkbtn" id="toLogin">← Назад ко входу</button>
+      </form>
+    </div>
+    <p class="note">Партнёром может стать любой: отправляете свою ссылку знакомым — за каждую выкупленную машину 30 000 ₽.</p>
+  </div>
+
   <div class="wrap" id="app" hidden>
     <div class="box">
       <h2>Ваша личная ссылка</h2>
@@ -83,6 +148,21 @@ button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0
       <div id="pays"></div>
     </div>
 
+    <div class="box">
+      <h2>Настройки</h2>
+      <form id="passForm" novalidate>
+        <label class="f">Новый пароль для входа по телефону
+          <input type="password" id="pPass" autocomplete="new-password" placeholder="От 6 символов">
+        </label>
+        <div class="err" id="pErr"></div>
+        <div class="okmsg" id="pOk"></div>
+        <div class="btnrow">
+          <button class="cp ghost" id="pGo" type="submit">Сменить пароль</button>
+          <button class="cp ghost" id="logout" type="button">Выйти</button>
+        </div>
+      </form>
+    </div>
+
     <p class="note">Выплата — через 1–2 дня после выкупа машины. Вопросы — <a href="https://chestny-avto.ru/w">напишите Алексею</a>.</p>
   </div>
   <div class="state" id="fail" hidden></div>
@@ -91,28 +171,116 @@ button.cp.ghost{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0
 const API_URL='https://functions.yandexcloud.net/d4ef4c0ikv4mopvsp2co';
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
-const PID=q.get('p')||'',KEY=q.get('k')||'';
+let PID=q.get('p')||'',KEY=q.get('k')||'';
 const STAGE={new:'Новая',anketa_sent:'Анкета отправлена',anketa_done:'Анкета заполнена',options:'Варианты отправлены',thinking:'Думает',deposit:'Задаток',bought:'Выкуплена',transit:'В пути',delivered:'Выдана',lost:'Отказ'};
 const HOT=['deposit','bought','transit','delivered'];
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=iso=>{if(!iso)return'';const[y,m,d]=iso.slice(0,10).split('-');return d+'.'+m+'.'+y};
-function fail(html){$('app').hidden=true;$('fail').hidden=false;$('fail').innerHTML=html;$('hello').textContent='Не получилось открыть кабинет'}
+function api(action,body){
+  return fetch(API_URL+'?action='+action,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)})
+    .then(r=>r.json().then(d=>({ok:r.ok,d})));
+}
+function fail(html){$('app').hidden=true;$('auth').hidden=true;$('fail').hidden=false;$('fail').innerHTML=html;$('hello').textContent='Не получилось открыть кабинет'}
 function copy(btn,text){
   const done=()=>{const t=btn.textContent;btn.textContent='Скопировано ✓';setTimeout(()=>btn.textContent=t,2000)};
   try{navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Выделите и скопируйте вручную'})}catch(_){btn.textContent='Выделите и скопируйте вручную'}
 }
-if(!/^[A-Za-z0-9_-]{1,40}$/.test(PID)||!KEY){
-  fail('<b>Ссылка неполная</b>Откройте ту ссылку, которую прислал Алексей, или попросите новую.');
-}else{
-  fetch(API_URL+'?action=lk',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({p:PID,k:KEY})})
-    .then(r=>r.json().then(d=>({ok:r.ok,d})))
+function saveAuth(){try{localStorage.setItem('lkAuth',JSON.stringify({p:PID,k:KEY}))}catch(_){/* приватный режим */}}
+function clearAuth(){try{localStorage.removeItem('lkAuth')}catch(_){}}
+
+// Вход по ссылке (?p=…&k=…) запоминается; без ссылки — пробуем сохранённый вход
+if(PID&&/^[A-Za-z0-9_-]{1,40}$/.test(PID)&&KEY){saveAuth()}
+else{
+  PID='';KEY='';
+  try{const s=JSON.parse(localStorage.getItem('lkAuth')||'null');if(s&&s.p&&s.k){PID=s.p;KEY=s.k}}catch(_){}
+}
+
+if(PID&&KEY){loadCabinet()}
+else{showAuth()}
+
+function showAuth(msg){
+  $('app').hidden=true;$('fail').hidden=true;$('auth').hidden=false;
+  $('hello').textContent='Войдите или зарегистрируйтесь — это минута.';
+  if(msg){$('lErr').textContent=msg}
+}
+function tab(name){
+  $('tabLogin').classList.toggle('on',name==='login');
+  $('tabReg').classList.toggle('on',name==='reg');
+  $('loginForm').hidden=name!=='login';
+  $('regForm').hidden=name!=='reg';
+  $('resetForm').hidden=name!=='reset';
+}
+$('tabLogin').onclick=()=>tab('login');
+$('tabReg').onclick=()=>tab('reg');
+$('toReset').onclick=()=>{tab('reset');$('xErr').textContent='';$('xOk').textContent=''};
+$('toLogin').onclick=()=>tab('login');
+
+$('loginForm').onsubmit=e=>{
+  e.preventDefault();
+  $('lErr').textContent='';$('lGo').disabled=true;
+  api('login',{phone:$('lPhone').value,password:$('lPass').value})
     .then(({ok,d})=>{
-      if(!ok||!d.ok)return fail('<b>'+esc(d.error||'Кабинет временно недоступен')+'</b>Попробуйте обновить страницу через минуту.');
+      $('lGo').disabled=false;
+      if(!ok||!d.ok){$('lErr').textContent=d.error||'Не получилось войти, попробуйте ещё раз';return}
+      PID=d.p;KEY=d.k;saveAuth();loadCabinet();
+    })
+    .catch(()=>{$('lGo').disabled=false;$('lErr').textContent='Нет связи. Проверьте интернет'});
+};
+$('regForm').onsubmit=e=>{
+  e.preventDefault();
+  $('rErr').textContent='';
+  if(!$('rYes').checked){$('rErr').textContent='Нужно согласие на обработку данных';return}
+  $('rGo').disabled=true;
+  api('register',{name:$('rName').value,phone:$('rPhone').value,password:$('rPass').value})
+    .then(({ok,d})=>{
+      $('rGo').disabled=false;
+      if(!ok||!d.ok){$('rErr').textContent=d.error||'Не получилось зарегистрироваться, попробуйте ещё раз';return}
+      PID=d.p;KEY=d.k;saveAuth();loadCabinet();
+    })
+    .catch(()=>{$('rGo').disabled=false;$('rErr').textContent='Нет связи. Проверьте интернет'});
+};
+$('resetForm').onsubmit=e=>{
+  e.preventDefault();
+  $('xErr').textContent='';$('xOk').textContent='';$('xGo').disabled=true;
+  api('reset',{phone:$('xPhone').value})
+    .then(({ok,d})=>{
+      $('xGo').disabled=false;
+      if(!ok||!d.ok){$('xErr').textContent=d.error||'Попробуйте ещё раз';return}
+      $('xOk').textContent='Готово! Алексей получил запрос и пришлёт вам ссылку для входа.';
+    })
+    .catch(()=>{$('xGo').disabled=false;$('xErr').textContent='Нет связи. Проверьте интернет'});
+};
+
+function loadCabinet(){
+  $('auth').hidden=true;
+  $('hello').textContent='Загружаем ваши данные…';
+  api('lk',{p:PID,k:KEY})
+    .then(({ok,d})=>{
+      if(!ok||!d.ok){
+        clearAuth();
+        showAuth(d.error&&d.error.indexOf('не подошла')>=0?'Вход устарел — войдите по телефону и паролю или попросите у Алексея новую ссылку.':(d.error||''));
+        return;
+      }
       render(d);
     })
     .catch(()=>fail('<b>Нет связи</b>Проверьте интернет и <a href="">обновите страницу</a>.'));
 }
+
+$('passForm').onsubmit=e=>{
+  e.preventDefault();
+  $('pErr').textContent='';$('pOk').textContent='';$('pGo').disabled=true;
+  api('passwd',{p:PID,k:KEY,password:$('pPass').value})
+    .then(({ok,d})=>{
+      $('pGo').disabled=false;
+      if(!ok||!d.ok){$('pErr').textContent=d.error||'Не получилось, попробуйте ещё раз';return}
+      $('pPass').value='';
+      $('pOk').textContent='Пароль сохранён. Теперь можно входить по телефону и паролю.';
+    })
+    .catch(()=>{$('pGo').disabled=false;$('pErr').textContent='Нет связи. Проверьте интернет'});
+};
+$('logout').onclick=()=>{clearAuth();location.href='/lk/'};
+
 function render(d){
   const first=esc((d.name||'').split(' ')[0]||'партнёр');
   $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
