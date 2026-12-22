@@ -1,7 +1,21 @@
 {
- "updated": 1797911893999,
+ "updated": 1797939933442,
  "parser": 2,
  "cars": [
+  {
+   "title": "HONDA VEZEL",
+   "year": 2026,
+   "price": 2598000,
+   "chips": [
+    "2026",
+    "новая",
+    "1.5 · 124 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a29ca2c8d45f9a",
+   "mid": "mid.ffffbcbea42b1a2201a29ca2c8d45f9a",
+   "ts": 1797924243668
+  },
   {
    "title": "OCTAVIA PRO",
    "year": 2022,
