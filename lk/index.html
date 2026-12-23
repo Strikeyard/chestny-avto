@@ -105,6 +105,9 @@ label.ok a{color:var(--text)}
         <label class="f">Придумайте пароль
           <input type="password" id="rPass" autocomplete="new-password" placeholder="От 6 символов">
         </label>
+        <label class="f">Ваша почта
+          <input type="email" id="rEmail" maxlength="120" autocomplete="email" placeholder="you@mail.ru">
+        </label>
         <label class="ok"><input type="checkbox" id="rYes">
           <span>Согласен на обработку персональных данных по <a href="/privacy.html" target="_blank">политике конфиденциальности</a></span>
         </label>
@@ -153,6 +156,9 @@ label.ok a{color:var(--text)}
       <form id="passForm" novalidate>
         <label class="f">Новый пароль для входа по телефону
           <input type="password" id="pPass" autocomplete="new-password" placeholder="От 6 символов">
+        </label>
+        <label class="f">Почта для восстановления пароля
+          <input type="email" id="pEmail" maxlength="120" autocomplete="email" placeholder="you@mail.ru">
         </label>
         <div class="err" id="pErr"></div>
         <div class="okmsg" id="pOk"></div>
@@ -252,7 +258,7 @@ $('regForm').onsubmit=e=>{
   $('rErr').textContent='';
   if(!$('rYes').checked){$('rErr').textContent='Нужно согласие на обработку данных';return}
   $('rGo').disabled=true;
-  api('register',{name:$('rName').value,phone:$('rPhone').value,password:$('rPass').value})
+  api('register',{name:$('rName').value,phone:$('rPhone').value,password:$('rPass').value,email:$('rEmail').value})
     .then(({ok,d})=>{
       $('rGo').disabled=false;
       if(!ok||!d.ok){$('rErr').textContent=d.error||'Не получилось зарегистрироваться, попробуйте ещё раз';return}
@@ -267,7 +273,7 @@ $('resetForm').onsubmit=e=>{
     .then(({ok,d})=>{
       $('xGo').disabled=false;
       if(!ok||!d.ok){$('xErr').textContent=d.error||'Попробуйте ещё раз';return}
-      $('xOk').textContent='Готово! Алексей получил запрос и пришлёт вам ссылку для входа.';
+      $('xOk').textContent=d.by==='email'?'Готово! Ссылка для входа отправлена на вашу почту (проверьте папку «Спам»).':'Готово! Алексей получил запрос и пришлёт вам ссылку для входа.';
     })
     .catch(()=>{$('xGo').disabled=false;$('xErr').textContent='Нет связи. Проверьте интернет'});
 };
@@ -289,19 +295,25 @@ function loadCabinet(){
 
 $('passForm').onsubmit=e=>{
   e.preventDefault();
-  $('pErr').textContent='';$('pOk').textContent='';$('pGo').disabled=true;
-  api('passwd',{p:PID,k:KEY,password:$('pPass').value})
+  $('pErr').textContent='';$('pOk').textContent='';
+  const body={p:PID,k:KEY};
+  if($('pPass').value)body.password=$('pPass').value;
+  if($('pEmail').value)body.email=$('pEmail').value;
+  if(!body.password&&!body.email){$('pErr').textContent='Нечего сохранять — введите пароль или почту';return}
+  $('pGo').disabled=true;
+  api('passwd',body)
     .then(({ok,d})=>{
       $('pGo').disabled=false;
       if(!ok||!d.ok){$('pErr').textContent=d.error||'Не получилось, попробуйте ещё раз';return}
       $('pPass').value='';
-      $('pOk').textContent='Пароль сохранён. Теперь можно входить по телефону и паролю.';
+      $('pOk').textContent=body.password?'Сохранено. Теперь можно входить по телефону и паролю, а ссылка для восстановления придёт на почту.':'Почта сохранена. Теперь ссылка для восстановления пароля будет приходить на неё.';
     })
     .catch(()=>{$('pGo').disabled=false;$('pErr').textContent='Нет связи. Проверьте интернет'});
 };
 $('logout').onclick=()=>{clearAuth();location.href='/lk/'};
 
 function render(d){
+  $('pEmail').value=d.email||'';
   const first=esc((d.name||'').split(' ')[0]||'партнёр');
   $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
   const link='https://chestny-avto.ru/v/?p='+PID;
