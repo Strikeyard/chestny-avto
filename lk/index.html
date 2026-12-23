@@ -135,6 +135,11 @@ label.ok a{color:var(--text)}
       <p class="sub" style="margin:0 0 8px">Укажите свою почту в настройках ниже — если забудете пароль, ссылка для входа придёт на неё сразу, без ожидания.</p>
       <div class="btnrow"><button class="cp" id="toSettings" type="button">Добавить почту</button></div>
     </div>
+    <div class="box" id="tierBox" hidden>
+      <h2>Ваш уровень: <span id="tierName" style="color:var(--accent)"></span></h2>
+      <p class="sub" id="tierText" style="margin:0"></p>
+      <div style="height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px"><i id="tierBar" style="display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s"></i></div>
+    </div>
     <div class="box">
       <h2>Ваша личная ссылка</h2>
       <div class="linkline">Для рассылки: <b id="myLink"></b></div>
@@ -320,6 +325,15 @@ $('logout').onclick=()=>{clearAuth();location.href='/lk/'};
 function render(d){
   $('pEmail').value=d.email||'';
   $('mailWarn').hidden=!!d.email;
+  const t=d.tier;
+  if(t){
+    $('tierBox').hidden=false;
+    $('tierName').textContent=t.name+' — '+rub(t.rate)+' за выкуп';
+    $('tierText').textContent=t.nextName
+      ?('Выкуплено по вашей ссылке: '+t.bought+'. До уровня «'+t.nextName+'» осталось '+t.need+' — там ставка больше.')
+      :('Выкуплено по вашей ссылке: '+t.bought+'. У вас максимальная ставка!');
+    $('tierBar').style.width=(t.nextName?(t.bought/(t.bought+t.need)*100):100)+'%';
+  }
   $('toSettings').onclick=()=>{$('passForm').scrollIntoView({behavior:'smooth'});$('pEmail').focus()};
   const first=esc((d.name||'').split(' ')[0]||'партнёр');
   $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
