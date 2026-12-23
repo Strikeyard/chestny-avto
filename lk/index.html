@@ -323,7 +323,7 @@ function render(d){
   $('toSettings').onclick=()=>{$('passForm').scrollIntoView({behavior:'smooth'});$('pEmail').focus()};
   const first=esc((d.name||'').split(' ')[0]||'партнёр');
   $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
-  const link='https://chestny-avto.ru/v/?p='+PID;
+  const link='https://chestny-avto.ru/v/?p='+(d.code||PID);
   $('myLink').textContent=link.replace('https://','');
   $('copyLink').onclick=()=>copy($('copyLink'),link);
   $('copyMsg').onclick=()=>copy($('copyMsg'),
