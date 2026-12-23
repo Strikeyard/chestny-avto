@@ -694,9 +694,15 @@ label.f textarea { min-height: 70px; resize: vertical; }
 
   function renderList() {
     var q = state.q.toLowerCase().trim(), t = today();
+    var qDigits = q.replace(/\D/g, "");
     var rows = state.leads.filter(function (l) { return matchFilter(l, state.filter); }).filter(function (l) {
       if (!q) return true;
-      return [l.name, l.contact, l.car, l.partner, l.notes, l.source].join(" ").toLowerCase().indexOf(q) >= 0;
+      var hay = [l.name, l.contact, l.car, l.partner, l.notes, l.source].join(" ");
+      if (hay.toLowerCase().indexOf(q) >= 0) return true;
+      // Поиск по телефону без учёта формата: +7 (919) 873-16-68 = 9198731668 = 89198731668.
+      var qd = qDigits;
+      if (qd.length === 11 && /^[78]/.test(qd)) qd = qd.slice(1);
+      return qd.length >= 3 && hay.replace(/\D/g, "").indexOf(qd) >= 0;
     });
     // Overdue and due-soon first, then newest.
     rows.sort(function (a, b) {
@@ -818,7 +824,14 @@ label.f textarea { min-height: 70px; resize: vertical; }
   }
   function filteredPartners(pays) {
     var q = nm(state.pq);
-    return state.partners.filter(function (p) { return !q || nm([p.name, p.phone, p.notes].join(" ")).indexOf(q) >= 0; })
+    var qd = q.replace(/\D/g, "");
+    if (qd.length === 11 && /^[78]/.test(qd)) qd = qd.slice(1);
+    return state.partners.filter(function (p) {
+      if (!q) return true;
+      var hay = nm([p.name, p.phone, p.notes].join(" "));
+      if (hay.indexOf(q) >= 0) return true;
+      return qd.length >= 3 && hay.replace(/\D/g, "").indexOf(qd) >= 0;
+    })
       .filter(function (p) { var n = paidCount(p, pays); return state.pFilter === "all" || (state.pFilter === "paid" ? n > 0 : n === 0); });
   }
   function renderPartners() {
