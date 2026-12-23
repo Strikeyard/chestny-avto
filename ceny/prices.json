@@ -1,7 +1,20 @@
 {
- "updated": 1798010500813,
+ "updated": 1798041091419,
  "parser": 2,
  "cars": [
+  {
+   "title": "HYUNDAI ELANTRA",
+   "year": 0,
+   "price": 2187000,
+   "chips": [
+    "новая",
+    "1.5 · 115 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2a1cf83811724",
+   "mid": "mid.ffffbcbea42b1a2201a2a1cf83811724",
+   "ts": 1798011061121
+  },
   {
    "title": "HONDA VEZEL",
    "year": 2026,
