@@ -26,6 +26,24 @@
     }, true);
     document.addEventListener('submit', function () { goal('lead'); }, true);
     document.addEventListener('play', function (ev) { if (ev.target.tagName === 'VIDEO') goal('video'); }, true);
+    // статьи: клик по любой ссылке в раздел /stati/
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+      if (a.href.indexOf('/stati/') > -1) goal('article');
+    }, true);
+    // цели, которые срабатывают один раз за просмотр страницы
+    var once = {};
+    function onceGoal(g) { if (!once[g]) { once[g] = true; goal(g); } }
+    // скролл до формы заявки
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { onceGoal('scroll_form'); io.disconnect(); break; }
+      }, { threshold: 0.4 });
+      [].forEach.call(document.querySelectorAll('form#lead, form.qform, form.cm'), function (f) { io.observe(f); });
+    }
+    // калькулятор растаможки: посетитель что-то посчитал
+    var calc = document.getElementById('calc');
+    if (calc) calc.addEventListener('input', function () { onceGoal('calc'); }, true);
   }
 
   function banner() {
