@@ -130,6 +130,11 @@ label.ok a{color:var(--text)}
   </div>
 
   <div class="wrap" id="app" hidden>
+    <div class="box" id="mailWarn" hidden style="border:2px solid #f5a623">
+      <h2>Восстановление пароля</h2>
+      <p class="sub" style="margin:0 0 8px">Укажите свою почту в настройках ниже — если забудете пароль, ссылка для входа придёт на неё сразу, без ожидания.</p>
+      <div class="btnrow"><button class="cp" id="toSettings" type="button">Добавить почту</button></div>
+    </div>
     <div class="box">
       <h2>Ваша личная ссылка</h2>
       <div class="linkline">Для рассылки: <b id="myLink"></b></div>
@@ -314,6 +319,8 @@ $('logout').onclick=()=>{clearAuth();location.href='/lk/'};
 
 function render(d){
   $('pEmail').value=d.email||'';
+  $('mailWarn').hidden=!!d.email;
+  $('toSettings').onclick=()=>{$('passForm').scrollIntoView({behavior:'smooth'});$('pEmail').focus()};
   const first=esc((d.name||'').split(' ')[0]||'партнёр');
   $('hello').textContent='Здравствуйте, '+(d.name||'партнёр')+'! Здесь всё по вашей ссылке.';
   const link='https://chestny-avto.ru/v/?p='+PID;
