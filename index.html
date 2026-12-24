@@ -444,6 +444,38 @@ footer .legal{display:grid;gap:4px}
 .case .price b{font-family:Manrope,sans-serif;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
 .case .btn{justify-content:center;padding:14px;font-size:13px}
 .cases-note{color:var(--muted);font-size:14px;margin-top:16px}
+/* фишки: калькулятор бюджета, гарантия, «пришлите такую же» */
+.budg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);margin-bottom:24px;display:grid;gap:14px}
+.budg .row1{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.budg .row1 b{display:block;margin-top:8px;font-family:Manrope,sans-serif;font-size:clamp(28px,3.4vw,40px);color:var(--amber);font-variant-numeric:tabular-nums}
+.budg input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--accent);height:28px;cursor:pointer}
+.budg .res{color:var(--muted);font-size:15px;margin:0}
+.budg .res b{color:var(--text)}
+.vid .ov .same{margin-top:12px;display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.vid .ov .same:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.interest{display:flex;align-items:center;gap:10px;background:rgba(255,122,26,.12);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700}
+.interest button{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;padding:2px}
+.interest button:hover{color:var(--text)}
+.interest button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.gband{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center}
+.gband .shield{width:72px;height:72px;border-radius:22px;background:rgba(245,166,35,.12);display:grid;place-items:center}
+.gband .shield svg{width:36px;height:36px;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gband h2{margin:0 0 10px;font-size:clamp(24px,3vw,36px)}
+.gband p{color:var(--muted);max-width:56ch}
+@media(max-width:800px){.gband{grid-template-columns:1fr}}
+.gm{position:fixed;inset:0;z-index:100;background:rgba(10,11,13,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.gm.on{display:flex}
+.gm .card{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:clamp(24px,4vw,40px);position:relative}
+.gm .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--card2);border:0;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.gm .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.gm h3{margin-bottom:18px;font-size:24px;padding-right:48px}
+.gm ul{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.gm li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.gm li b{color:var(--text)}
+.gm li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5A623' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat}
+.gm .note{margin-top:20px;font-size:14px;color:var(--muted)}
+.gm .btn{margin-top:22px}
+
 .game-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;background:var(--card);border:1px dashed var(--accent);border-radius:18px;padding:18px 20px;color:var(--text);text-decoration:none}
 .game-cta b{font-family:Manrope,sans-serif;font-size:20px}
 .game-cta div span{color:var(--muted);font-size:14px}
@@ -521,11 +553,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="guarantee" style="padding-top:0">
+  <div class="wrap">
+    <div class="gband reveal">
+      <div class="shield"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 11.5l2.2 2.2L15.5 9"/></svg></div>
+      <div>
+        <h2>Работаем по договору</h2>
+        <p>Оплата через ВТБ, курс фиксируется при оплате, а задаток вернём, если машину не нашли. Каждый этап — фото и видео в группе сопровождения.</p>
+      </div>
+      <button class="btn ghost" id="g-open" type="button">Что в договоре →</button>
+    </div>
+  </div>
+</section>
+
 <section id="cases">
   <div class="wrap">
     <div class="cases-head">
       <div><div class="eyebrow">Цены из нашего канала</div><h2>Сколько стоит под ключ</h2></div>
       <p>Свежие машины из нашего канала MAX, обновляются сами. В цене уже машина, доставка, растаможка, ЭПТС, мойка и полный бак.</p>
+    </div>
+    <div class="budg reveal">
+      <div class="row1"><div><div class="eyebrow">Калькулятор бюджета</div><b id="budg-val">2 500 000 ₽</b></div><a class="btn ghost" href="#quiz" id="budg-cta">Подобрать в этом бюджете →</a></div>
+      <input type="range" id="budg" min="1200000" max="4500000" step="100000" value="2500000" aria-label="Ваш бюджет под ключ">
+      <p class="res" id="budg-res">Считаем свежие машины из канала…</p>
     </div>
     <div class="cases" id="live-cases"><p class="cases-note">Загружаем свежие машины из канала…</p></div>
     <div class="ceny-more"><a class="btn" href="ceny/">Смотреть весь каталог →</a></div>
@@ -570,13 +620,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="arrows varrows"><button aria-label="Назад" data-vdir="-1" disabled><svg><use href="#i-arr-l"/></svg></button><button aria-label="Вперёд" data-vdir="1"><svg><use href="#i-arr-r"/></svg></button></div>
     </div>
     <div class="vids feed-x">
-      <div class="vid reveal"><video src="video/review1.mp4" poster="video/review1.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Уже второй автомобиль заказываем у ребят. Всё чётко, даже раньше, чем планировали.</q><small><b>Евгений</b> · Toyota</small></div></div>
-            <div class="vid reveal"><video src="video/review2.mp4" poster="video/review2.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Посоветовали знакомые — поэтому не было страха, было доверие.</q><small><b>Максим</b> · Renault Samsung из Кореи</small></div></div>
-      <div class="vid reveal"><video src="video/w-review5.mp4" poster="video/w-review5.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Уже второй раз заказывала у ребят. В этот раз вообще не волновалась: на все вопросы отвечали, машину привезли в срок.</q><small><b>Виктория</b> · Volkswagen, вторая машина</small></div></div>
-            <div class="vid reveal"><video src="video/w-review1.mp4" poster="video/w-review1.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Сразу доверилась и ни за что не переживала. Все этапы были описаны в группе, мы всё время были на связи.</q><small><b>Наталья</b> · Mazda</small></div></div>
-      <div class="vid reveal"><video src="video/review4.mp4" poster="video/review4.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Бесподобная бригада, я таких людей не видел. Машина соответствует тому, что заказывал.</q><small><b>Клиент</b> · Nissan</small></div></div>
-      <div class="vid reveal"><video src="video/w-review7.mp4" poster="video/w-review7.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Сроки, цена и сам товар — всё соблюдено, всё вовремя, всё быстро. Всегда информировали, где машина.</q><small><b>Оля</b> · Volkswagen</small></div></div>
-                  <div class="vid reveal"><video src="video/w-review2.mp4" poster="video/w-review2.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Всё быстро, очень красивая машина. У меня уже сегодня два человека ваш номер спросили!</q><small><b>Клиентка</b> · Hyundai</small></div></div>
+      <div class="vid reveal"><video src="video/review1.mp4" poster="video/review1.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Уже второй автомобиль заказываем у ребят. Всё чётко, даже раньше, чем планировали.</q><small><b>Евгений</b> · Toyota</small><a class="same" href="#quiz" data-car="Toyota">Пришлите такую же →</a></div></div>
+            <div class="vid reveal"><video src="video/review2.mp4" poster="video/review2.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Посоветовали знакомые — поэтому не было страха, было доверие.</q><small><b>Максим</b> · Renault Samsung из Кореи</small><a class="same" href="#quiz" data-car="Renault Samsung из Кореи">Пришлите такую же →</a></div></div>
+      <div class="vid reveal"><video src="video/w-review5.mp4" poster="video/w-review5.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Уже второй раз заказывала у ребят. В этот раз вообще не волновалась: на все вопросы отвечали, машину привезли в срок.</q><small><b>Виктория</b> · Volkswagen, вторая машина</small><a class="same" href="#quiz" data-car="Volkswagen">Пришлите такую же →</a></div></div>
+            <div class="vid reveal"><video src="video/w-review1.mp4" poster="video/w-review1.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Сразу доверилась и ни за что не переживала. Все этапы были описаны в группе, мы всё время были на связи.</q><small><b>Наталья</b> · Mazda</small><a class="same" href="#quiz" data-car="Mazda">Пришлите такую же →</a></div></div>
+      <div class="vid reveal"><video src="video/review4.mp4" poster="video/review4.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Бесподобная бригада, я таких людей не видел. Машина соответствует тому, что заказывал.</q><small><b>Клиент</b> · Nissan</small><a class="same" href="#quiz" data-car="Nissan">Пришлите такую же →</a></div></div>
+      <div class="vid reveal"><video src="video/w-review7.mp4" poster="video/w-review7.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Сроки, цена и сам товар — всё соблюдено, всё вовремя, всё быстро. Всегда информировали, где машина.</q><small><b>Оля</b> · Volkswagen</small><a class="same" href="#quiz" data-car="Volkswagen">Пришлите такую же →</a></div></div>
+                  <div class="vid reveal"><video src="video/w-review2.mp4" poster="video/w-review2.jpg" preload="none" playsinline></video><div class="ov"><span class="play"></span><q>Всё быстро, очень красивая машина. У меня уже сегодня два человека ваш номер спросили!</q><small><b>Клиентка</b> · Hyundai</small><a class="same" href="#quiz" data-car="Hyundai">Пришлите такую же →</a></div></div>
     </div>
     <p class="vids-hint"><span class="swipe" aria-hidden="true"><svg><use href="#i-swipe"/></svg></span>Листайте и смотрите видеоотзывы<span class="vprog"><i></i></span></p>
   </div>
@@ -886,6 +936,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a href="#quiz" class="btn">Подобрать авто</a>
   <a class="ic wa" data-m="wa" href="https://wa.me/79198731668" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </div>
+<div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Что в договоре">
+  <div class="card">
+    <button class="x" id="gm-x" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+    <h3>Договор простыми словами</h3>
+    <ul>
+      <li><b>Одна цена под ключ.</b> Машина, доставка, таможня, ЭПТС, мойка и полный бак — всё в одной сумме в договоре, без доплат по ходу.</li>
+      <li><b>Оплата через ВТБ.</b> Платите по счёту от компании, а не «куда-то на карту»; курс фиксируется при оплате.</li>
+      <li><b>Возврат задатка.</b> Не нашли машину под ваши требования — возвращаем задаток, это прописано в договоре.</li>
+      <li><b>Этапы под контролем.</b> Группа сопровождения: фото и видео каждого этапа, машина застрахована на всём пути.</li>
+      <li><b>Выдача.</b> Личная приёмка чистой машины с полным баком и подарком.</li>
+    </ul>
+    <p class="note">Полный текст договора присылаем до подписания — в WhatsApp, Telegram или MAX. Любой пункт разберём голосом.</p>
+    <a class="btn" href="#quiz" id="gm-cta">Получить договор и расчёт →</a>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -992,7 +1057,7 @@ galBox.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e
     const vids=(d.videos||[]).filter(x=>OK_VID.has(x.file));
     if(feed&&vids.length){
       const html=vids.map(x=>`<div class="vid"><video src="${MEDIA}video/${esc(x.file)}.mp4" poster="${MEDIA}video/${esc(x.file)}.jpg" preload="none" playsinline></video>`+
-        `<div class="ov"><span class="play"></span><q>${esc(x.quote)}</q><small>${x.car?'<b>'+esc(x.car)+'</b>':'<b>Выдача</b>'}</small></div></div>`).join('');
+        `<div class="ov"><span class="play"></span><q>${esc(x.quote)}</q><small>${x.car?'<b>'+esc(x.car)+'</b>':'<b>Выдача</b>'}</small><a class="same" href="#quiz" data-car="${esc(x.car||'машину из видео')}">Пришлите такую же →</a></div></div>`).join('');
       feed.insertAdjacentHTML('afterbegin',html);
       [...feed.querySelectorAll('.vid')].slice(0,vids.length).forEach(bindVid);
     }
@@ -1021,23 +1086,62 @@ document.querySelectorAll('input[type=tel]').forEach(inp=>{
   });
 });
 
-// Блок цен: 4 свежие машины из раздела /ceny/ (его сам наполняет GitHub Actions из канала MAX)
+// Блок цен: свежие машины из раздела /ceny/ + калькулятор бюджета
 (function(){
   const CENY='ceny/', box=document.getElementById('live-cases');
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const rub=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
+  const rub=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
   const from={'Китай':'Китая','Корея':'Кореи','Киргизия':'Киргизии'};
+  const plural=(n,w)=>w[(n%10===1&&n%100!==11)?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?1:2];
+  const rng=document.getElementById('budg'),val=document.getElementById('budg-val'),res=document.getElementById('budg-res'),cta=document.getElementById('budg-cta');
+  let all=[];
+  const card=c=>{
+    const wa='https://wa.me/79198731668?text='+encodeURIComponent(`Здравствуйте! Интересует ${c.title} за ${rub(c.price)} под ключ — увидел на сайте. Можно подобрать похожую?`);
+    return `<article class="case"><div class="pic"><img src="${CENY}img/${esc(c.id)}.jpg" alt="${esc(c.title)}" loading="lazy"><span class="from">Из ${esc(from[c.country]||c.country)}</span></div>`+
+      `<div class="body"><h3>${esc(c.title)}</h3><div class="specs">${(c.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`+
+      `<div class="price"><small>Под ключ в Ростове</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`};
+  function render(){
+    const budget=+rng.value;
+    val.textContent=rub(budget);
+    const fit=all.filter(c=>c.price<=budget);
+    box.innerHTML=fit.length?fit.slice(0,4).map(card).join(''):'<p class="cases-note">В этом бюджете свежих машин из канала нет — оставьте заявку, подберём под ваш бюджет.</p>';
+    res.innerHTML='В бюджет входит <b>'+fit.length+' '+plural(fit.length,['машина','машины','машин'])+'</b> из '+all.length+' свежих — цена уже под ключ в Ростове.';
+  }
+  rng.addEventListener('input',render);
+  cta.addEventListener('click',()=>setInterest('бюджет до '+rub(+rng.value)+' под ключ'));
   fetch(CENY+'prices.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-    const cars=(d.cars||[]).slice(0,4);
-    if(!cars.length){box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>';return}
-    box.innerHTML=cars.map(c=>{
-      const wa='https://wa.me/79198731668?text='+encodeURIComponent(`Здравствуйте! Интересует ${c.title} за ${rub(c.price)} под ключ — увидел на сайте. Можно подобрать похожую?`);
-      return `<article class="case"><div class="pic"><img src="${CENY}img/${esc(c.id)}.jpg" alt="${esc(c.title)}" loading="lazy"><span class="from">Из ${esc(from[c.country]||c.country)}</span></div>`+
-        `<div class="body"><h3>${esc(c.title)}</h3><div class="specs">${(c.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`+
-        `<div class="price"><small>Под ключ в Ростове</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`;
-    }).join('');
-  }).catch(()=>{box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>'});
+    all=d.cars||[];
+    if(!all.length){box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>';res.textContent='Свежие машины — в разделе цен.';return}
+    render();
+  }).catch(()=>{box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>';res.textContent='Подберём под ваш бюджет — оставьте заявку.'});
 })();
+
+
+// Гарантия: модальное окно «Что в договоре»
+const gm=document.getElementById('gm');
+document.getElementById('g-open').onclick=()=>gm.classList.add('on');
+document.getElementById('gm-x').onclick=()=>gm.classList.remove('on');
+gm.addEventListener('click',e=>{if(e.target===gm)gm.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')gm.classList.remove('on')});
+document.getElementById('gm-cta').onclick=()=>gm.classList.remove('on');
+
+// «Пришлите такую же» / «Подобрать в этом бюджете»: интерес подставляется в заявку
+let interest='';
+function setInterest(text){
+  interest=text;
+  document.querySelectorAll('.qform .cm-body').forEach(b=>{
+    let chip=b.querySelector('.interest');
+    if(!chip){chip=document.createElement('div');chip.className='interest';
+      const h=b.querySelector('h3');h?h.after(chip):b.prepend(chip)}
+    chip.innerHTML='<span>Интересует: '+text+'</span><button type="button" aria-label="Убрать"><svg><use href="#i-x"/></svg></button>';
+    chip.querySelector('button').onclick=()=>{interest='';chip.remove()};
+  });
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.same');if(!a)return;
+  e.stopPropagation();
+  setInterest(a.dataset.car||'машина из видео');
+},true);
 
 // Заявка в один шаг: телефон сразу уходит Алексею в MAX через функцию Yandex Cloud (tools/partner-form)
 const API_URL='https://functions.yandexcloud.net/d4ef4c0ikv4mopvsp2co';
@@ -1059,7 +1163,7 @@ document.querySelectorAll('form.callme').forEach(f=>{
   try{
     // text/plain: браузер не делает лишний предварительный запрос к функции
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({
-      kind:'anketa',site:f.site.value,consent:true,phone,name:nm,car:'Перезвонить — заявка с сайта',source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
+      kind:'anketa',site:f.site.value,consent:true,phone,name:nm,car:interest||'Перезвонить — заявка с сайта',source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
     const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok;
   }catch(_){}
   btn.disabled=false;
