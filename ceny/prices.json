@@ -1,7 +1,19 @@
 {
- "updated": 1798080268880,
+ "updated": 1798108704336,
  "parser": 2,
  "cars": [
+  {
+   "title": "VOLKSWAGEN TACQUA",
+   "year": 0,
+   "price": 1764000,
+   "chips": [
+    "1.5 · 113 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2a6fb5c0a73d0",
+   "mid": "mid.ffffbcbea42b1a2201a2a6fb5c0a73d0",
+   "ts": 1798097820682
+  },
   {
    "title": "HYUNDAI ELANTRA",
    "year": 0,
