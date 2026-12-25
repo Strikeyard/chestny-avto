@@ -1,7 +1,21 @@
 {
- "updated": 1798168361262,
+ "updated": 1798195627657,
  "parser": 2,
  "cars": [
+  {
+   "title": "JETTA VS8",
+   "year": 2026,
+   "price": 2530000,
+   "chips": [
+    "2026",
+    "новая",
+    "1.4T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2ac24780450dd",
+   "mid": "mid.ffffbcbea42b1a2201a2ac24780450dd",
+   "ts": 1798184400900
+  },
   {
    "title": "VOLKSWAGEN TACQUA",
    "year": 0,
@@ -583,19 +597,6 @@
    "id": "midffffbcbea42b1a2201a17c2b68f01a92",
    "mid": "mid.ffffbcbea42b1a2201a17c2b68f01a92",
    "ts": 1793084582128
-  },
-  {
-   "title": "Mazda CX-30",
-   "year": 2021,
-   "price": 2395000,
-   "chips": [
-    "2021",
-    "2.0 · 158 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a1772d51cc251f",
-   "mid": "mid.ffffbcbea42b1a2201a1772d51cc251f",
-   "ts": 1793000821196
   }
  ]
 }
