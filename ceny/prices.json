@@ -1,7 +1,19 @@
 {
- "updated": 1798254439755,
+ "updated": 1798280201945,
  "parser": 2,
  "cars": [
+  {
+   "title": "VOLKSWAGEN POLO PLUS",
+   "year": 0,
+   "price": 1675000,
+   "chips": [
+    "1.5 · 113 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2b1490f456845",
+   "mid": "mid.ffffbcbea42b1a2201a2b1490f456845",
+   "ts": 1798270684997
+  },
   {
    "title": "JETTA VS8",
    "year": 2026,
@@ -584,19 +596,6 @@
    "id": "midffffbcbea42b1a2201a1815bd65669cf",
    "mid": "mid.ffffbcbea42b1a2201a1815bd65669cf",
    "ts": 1793171641942
-  },
-  {
-   "title": "Skoda Karoq",
-   "year": 2022,
-   "price": 2630000,
-   "chips": [
-    "2022",
-    "1.4T · 150 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a17c2b68f01a92",
-   "mid": "mid.ffffbcbea42b1a2201a17c2b68f01a92",
-   "ts": 1793084582128
   }
  ]
 }
