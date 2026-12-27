@@ -1,7 +1,19 @@
 {
- "updated": 1798356180673,
+ "updated": 1798385219947,
  "parser": 2,
  "cars": [
+  {
+   "title": "VOLKSWAGEN TAYRON",
+   "year": 0,
+   "price": 2797000,
+   "chips": [
+    "1.4T · 150 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2b68292bf5450",
+   "mid": "mid.ffffbcbea42b1a2201a2b68292bf5450",
+   "ts": 1798358340287
+  },
   {
    "title": "VOLKSWAGEN POLO PLUS",
    "year": 0,
