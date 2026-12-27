@@ -1,5 +1,5 @@
 {
- "updated": 1798332950300,
+ "updated": 1798356180673,
  "parser": 2,
  "cars": [
   {
@@ -583,19 +583,6 @@
    "id": "midffffbcbea42b1a2201a186a237ae41be",
    "mid": "mid.ffffbcbea42b1a2201a186a237ae41be",
    "ts": 1793260140462
-  },
-  {
-   "title": "Nissan Qashqai",
-   "year": 2022,
-   "price": 2161000,
-   "chips": [
-    "2022",
-    "2.0 · 151 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a1815bd65669cf",
-   "mid": "mid.ffffbcbea42b1a2201a1815bd65669cf",
-   "ts": 1793171641942
   }
  ]
 }
