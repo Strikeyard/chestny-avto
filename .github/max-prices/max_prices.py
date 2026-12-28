@@ -25,11 +25,16 @@ from pathlib import Path
 API = "https://platform-api2.max.ru"
 HERE = Path(__file__).resolve().parent
 KEEP_DAYS = 90  # решение владельца 28.12.2026 (было 40, 50, 60)
-PARSER = 2  # при смене правил разбора увеличить: все посты пересоберутся
+PARSER = 3  # при смене правил разбора увеличить: все посты пересоберутся
 MSK = timezone(timedelta(hours=3))
 WA = "https://wa.me/79198731668?text="
 MAX_URL = "https://max.ru/u/f9LHodD0cOK7cpeRBPFOmUjIttCsyQ-VKmBbz7pZ9Lkpz9ZZQ0b8nF53LlQ"  # личка Алексея в MAX: текст туда не передать, поэтому просто ссылка
 e = html.escape
+
+# посты не по теме: Tank 300 и подборки-коллажи (решение владельца 28.12.2026)
+SKIP_MIDS = {"mid.ffffbcbea42b1a2201a251137a4f6454",
+             "mid.ffffbcbea42b1a2201a1e4f7164f4ea0",
+             "mid.ffffbcbea42b1a2201a1d3c36ab07f04"}
 
 
 # ---------- разбор поста ----------
@@ -175,8 +180,9 @@ def page(cars):
     for c in cars:
         wa = WA + quote(f"Здравствуйте! Интересует {c['title']} за {money(c['price'])} под ключ — увидел на сайте в разделе цен.")
         chips = "".join(f"<span>{e(x)}</span>" for x in c["chips"])
-        cards.append(f"""<article class="car" data-price="{c['price']}"><div class="ph"><img src="img/{c['id']}.jpg" alt="{e(c['title'])}" loading="lazy"><b class="from">Из {e({'Китай': 'Китая', 'Корея': 'Кореи', 'Киргизия': 'Киргизии'}[c['country']])}</b></div>
-<div class="bd"><h2>{e(c['title'])}</h2><div class="chips">{chips}</div><small>Под ключ в Ростове</small><div class="pr">{money(c['price'])}</div>
+        brand, _, model = c["title"].partition(" ")
+        cards.append(f"""<article class="car" data-price="{c['price']}" data-brand="{e(brand)}" data-model="{e(model)}" data-country="{e(c['country'])}"><div class="ph"><img src="img/{c['id']}.jpg" alt="{e(c['title'])}" loading="lazy"></div>
+<div class="bd"><h2>{e(c['title'])}</h2><div class="chips">{chips}</div><small>Из {e({'Китай': 'Китая', 'Корея': 'Кореи', 'Киргизия': 'Киргизии'}[c['country']])} · под ключ в Ростове</small><div class="pr">{money(c['price'])}</div>
 <div class="cbtns"><a class="btn" href="{wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="{MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>""")
     body = "\n".join(cards) or '<p class="empty">Сейчас обновляем подборку. Напишите нам — пришлём свежие варианты с ценой.</p>'
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
@@ -199,10 +205,13 @@ def run(site, messages, fetch_photos=True):
         body = msg.get("body") or {}
         mid = str(body.get("mid") or msg.get("mid") or "")
         ts = msg.get("timestamp") or 0
-        if not mid or mid in known or now_ms - ts > KEEP_DAYS * 864e5:
+        if not mid or mid in known or mid in SKIP_MIDS or now_ms - ts > KEEP_DAYS * 864e5:
             continue
         car = parse(body.get("text") or "")
-        url = first_image(msg)
+        imgs = [a for a in (body.get("attachments") or []) if a.get("type") == "image" and (a.get("payload") or {}).get("url")]
+        if len(imgs) > 1:  # коллаж из нескольких фото — не пост про одну машину
+            continue
+        url = imgs[0]["payload"]["url"] if imgs else ""
         if not car or not url:
             continue
         safe = re.sub(r"[^A-Za-z0-9_-]", "", mid)[-40:]

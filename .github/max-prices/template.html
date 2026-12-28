@@ -59,6 +59,13 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.1;font-weight:800;margin:14px 0 
 .rng input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--accent);cursor:grab}
 .budget .edge{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .car.off{display:none}
+.flts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.flts select{font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:#121417;color:var(--text);cursor:pointer}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fchips button{font:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.fchips button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.reset{font:inherit;font-size:14px;padding:11px 18px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:underline}
+.reset:hover{color:var(--text)}
 .empty{color:var(--muted);padding:30px 0}
 .cta{margin:20px 0 40px;padding:26px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,122,26,.25),transparent 60%),var(--card);border:1px solid rgba(255,122,26,.35)}
 .cta h2{font-size:clamp(22px,3.4vw,28px);margin-bottom:8px}
@@ -76,7 +83,8 @@ footer a{color:var(--muted)}
 <div class="crumbs"><a href="../">Главная</a> / Каталог</div>
 <h1>Каталог авто под ключ</h1>
 <p class="lead">Свежие машины из нашего канала в MAX. Цена итоговая в Ростове-на-Дону: машина, доставка, растаможка, ЭПТС и наши услуги. Раздел обновляется сам после каждого поста.</p>
-<section class="budget" id="budget" hidden><div class="row"><h2>Ваш бюджет</h2><div class="val" id="bval"></div></div>
+<section class="budget" id="budget" hidden><div class="row"><h2>Подобрать в каталоге</h2><div class="val" id="bval"></div></div>
+<div class="flts"><select id="fbrand" aria-label="Марка"><option value="">Все марки</option></select><select id="fmodel" aria-label="Модель"><option value="">Все модели</option></select><div class="fchips" id="fcountry"><button type="button" data-c="" class="on">Все страны</button><button type="button" data-c="Китай">Китай</button><button type="button" data-c="Корея">Корея</button><button type="button" data-c="Киргизия">Киргизия</button></div><button type="button" class="reset" id="freset">Сбросить</button></div>
 <div class="rng"><div class="tr"></div><div class="fill" id="bfill"></div><input type="range" id="bmin" aria-label="Бюджет от" step="100000"><input type="range" id="bmax" aria-label="Бюджет до" step="100000"></div>
 <div class="edge"><span id="blo"></span><span id="bhi"></span></div><p class="cnt" id="bcnt"></p></section>
 <section class="cta top" id="top-cta" hidden><h2 id="top-h"></h2><p>Оставьте телефон — перезвоним, назовём цену под ключ и пришлём свежие варианты.</p><form class="cm" novalidate><input name="phone" type="tel" aria-label="Телефон" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel" required><input name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Жду звонка →</button><small>Нажимая кнопку, вы соглашаетесь на <a href="../privacy.html">обработку персональных данных</a>.</small><div class="cm-ok"><b>✅ Заявка принята</b><p>Скоро перезвоним с номера +7 919 873-16-68.</p></div><div class="cm-fail"><b>Не получилось отправить</b><p>Напишите нам — в WhatsApp номер уже в сообщении:</p><a class="btn cm-wa" href="https://wa.me/79198731668" target="_blank" rel="noopener">Отправить в WhatsApp →</a> <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOK7cpeRBPFOmUjIttCsyQ-VKmBbz7pZ9Lkpz9ZZQ0b8nF53LlQ" target="_blank" rel="noopener">Написать в MAX</a></div></form></section>
@@ -131,26 +139,45 @@ footer a{color:var(--muted)}
 <footer><div class="wrap">© 2026 Честный автомобиль · Ростов-на-Дону, ул. Красноармейская, 200 · <a href="tel:+79198731668">+7 919 873-16-68</a> · <a href="../">Главная</a> · <a href="../privacy.html">Политика конфиденциальности</a></div></footer>
 <script>
 (function(){
-  var cards=[].slice.call(document.querySelectorAll('.car[data-price]'));if(cards.length<2)return;
+  var cards=[].slice.call(document.querySelectorAll('.car[data-price]'));if(!cards.length)return;
   var S=100000,ps=cards.map(function(c){return +c.dataset.price}),
       lo=Math.floor(Math.min.apply(0,ps)/S)*S,hi=Math.ceil(Math.max.apply(0,ps)/S)*S;
-  if(hi===lo)return;
   var a=document.getElementById('bmin'),b=document.getElementById('bmax'),f=document.getElementById('bfill');
-  [a,b].forEach(function(x){x.min=lo;x.max=hi});a.value=lo;b.value=hi;
-  // ?do=1800000 из рекламы: сразу показать машины до этой суммы
+  if(hi>lo){[a,b].forEach(function(x){x.min=lo;x.max=hi});a.value=lo;b.value=hi;}
   var q=+new URLSearchParams(location.search).get('do');if(q>lo)b.value=Math.min(hi,Math.ceil(q/S)*S);
-  var m=function(v){return v.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽'};
+  var m=function(v){return v.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽'};
   var w=function(n){var k=n%10,h=n%100;return k===1&&h!==11?'машина':k>=2&&k<=4&&(h<12||h>14)?'машины':'машин'};
-  document.getElementById('blo').textContent=m(lo);document.getElementById('bhi').textContent=m(hi);
+  if(hi>lo){document.getElementById('blo').textContent=m(lo);document.getElementById('bhi').textContent=m(hi);}
+  var fbrand=document.getElementById('fbrand'),fmodel=document.getElementById('fmodel'),
+      fcountry=document.getElementById('fcountry'),bcnt=document.getElementById('bcnt'),country='';
+  // марки и модели из карточек
+  var brands={};cards.forEach(function(c){var br=c.dataset.brand||'',mo=c.dataset.model||'';
+    if(br){(brands[br]=brands[br]||[]).indexOf(mo)<0&&brands[br].push(mo)}});
+  Object.keys(brands).sort().forEach(function(br){var o=document.createElement('option');o.value=br;o.textContent=br;fbrand.appendChild(o)});
+  function fillModels(){
+    var br=fbrand.value;fmodel.innerHTML='<option value="">Все модели</option>';fmodel.disabled=!br;
+    (brands[br]||[]).sort().forEach(function(mo){if(!mo)return;var o=document.createElement('option');o.value=mo;o.textContent=mo;fmodel.appendChild(o)});
+  }
+  fillModels();
+  fcountry.addEventListener('click',function(e){var btn=e.target.closest('button[data-c]');if(!btn)return;
+    country=btn.dataset.c;[].forEach.call(fcountry.querySelectorAll('button'),function(x){x.classList.toggle('on',x===btn)});upd()});
+  document.getElementById('freset').addEventListener('click',function(){
+    fbrand.value='';fillModels();country='';
+    [].forEach.call(fcountry.querySelectorAll('button'),function(x){x.classList.toggle('on',!x.dataset.c)});
+    if(hi>lo){a.value=lo;b.value=hi}upd()});
   function upd(e){
-    var x=+a.value,y=+b.value;
+    var x=hi>lo?+a.value:lo,y=hi>lo?+b.value:hi;
     if(x>y){if(e&&e.target===a)a.value=x=y;else b.value=y=x}
-    a.style.zIndex=x>(lo+hi)/2?2:'';f.style.left=(x-lo)/(hi-lo)*100+'%';f.style.right=(hi-y)/(hi-lo)*100+'%';
-    document.getElementById('bval').innerHTML='от <b>'+m(x)+'</b> до <b>'+m(y)+'</b>';
-    var n=0;cards.forEach(function(c){var p=+c.dataset.price,on=p>=x&&p<=y;c.classList.toggle('off',!on);if(on)n++});
-    document.getElementById('bcnt').textContent=n?'В этом бюджете '+n+' '+w(n):'В этом бюджете сейчас нет машин — напишите нам, подберём под вашу сумму.';
+    if(hi>lo){a.style.zIndex=x>(lo+hi)/2?2:'';f.style.left=(x-lo)/(hi-lo)*100+'%';f.style.right=(hi-y)/(hi-lo)*100+'%';
+      document.getElementById('bval').innerHTML='от <b>'+m(x)+'</b> до <b>'+m(y)+'</b>';}
+    var br=fbrand.value,mo=fmodel.value,n=0;
+    cards.forEach(function(c){var p=+c.dataset.price,
+      on=p>=x&&p<=y&&(!br||c.dataset.brand===br)&&(!mo||c.dataset.model===mo)&&(!country||c.dataset.country===country);
+      c.classList.toggle('off',!on);if(on)n++});
+    bcnt.textContent=n?'Подходит: '+n+' '+w(n):'Под фильтры сейчас нет машин — напишите нам, подберём под ваши параметры.';
   }
   a.addEventListener('input',upd);b.addEventListener('input',upd);
+  fbrand.addEventListener('change',function(){fillModels();upd()});fmodel.addEventListener('change',upd);
   document.getElementById('budget').hidden=false;upd();
 })();
 </script>

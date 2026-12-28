@@ -1101,9 +1101,9 @@ document.querySelectorAll('input[type=tel]').forEach(inp=>{
   let all=[];
   const card=c=>{
     const wa='https://wa.me/79198731668?text='+encodeURIComponent(`Здравствуйте! Интересует ${c.title} за ${rub(c.price)} под ключ — увидел на сайте. Можно подобрать похожую?`);
-    return `<article class="case"><div class="pic"><img src="${CENY}img/${esc(c.id)}.jpg" alt="${esc(c.title)}" loading="lazy"><span class="from">Из ${esc(from[c.country]||c.country)}</span></div>`+
+    return `<article class="case"><div class="pic"><img src="${CENY}img/${esc(c.id)}.jpg" alt="${esc(c.title)}" loading="lazy"></div>`+
       `<div class="body"><h3>${esc(c.title)}</h3><div class="specs">${(c.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`+
-      `<div class="price"><small>Под ключ в Ростове</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`};
+      `<div class="price"><small>Из ${esc(from[c.country]||c.country)} · под ключ</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`};
   function render(){
     const budget=+rng.value;
     val.textContent=rub(budget);

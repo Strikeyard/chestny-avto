@@ -223,19 +223,6 @@
    "ts": 1796714821307
   },
   {
-   "title": "Tank 300",
-   "year": 2024,
-   "price": 5450415,
-   "chips": [
-    "2024",
-    "2.0T · 220 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a251137a4f6454",
-   "mid": "mid.ffffbcbea42b1a2201a251137a4f6454",
-   "ts": 1796656560719
-  },
-  {
    "title": "Renault Samsung XM3",
    "year": 2022,
    "price": 2050000,
@@ -457,28 +444,6 @@
    "id": "midffffbcbea42b1a2201a1ed87cb6b76a7",
    "mid": "mid.ffffbcbea42b1a2201a1ed87cb6b76a7",
    "ts": 1794986462059
-  },
-  {
-   "title": "Chery Arrizo",
-   "year": 0,
-   "price": 1464000,
-   "chips": [],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a1e4f7164f4ea0",
-   "mid": "mid.ffffbcbea42b1a2201a1e4f7164f4ea0",
-   "ts": 1794842760783
-  },
-  {
-   "title": "Jetta VS7",
-   "year": 2027,
-   "price": 2395000,
-   "chips": [
-    "2027"
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a1d3c36ab07f04",
-   "mid": "mid.ffffbcbea42b1a2201a1d3c36ab07f04",
-   "ts": 1794554161840
   },
   {
    "title": "BMW X1 sDrive20Li",
