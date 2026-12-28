@@ -93,7 +93,7 @@ $('toEarn').href='/z/'+(PID?'?p='+encodeURIComponent(PID):'');
 const BOT='https://max.ru/id261806972222_2_bot';
 $('toCar').href=BOT+'?start='+(PID?'v_car_p'+encodeURIComponent(PID):'v_car');
 // Кнопка «Рассчитать авто» — deep link в бота Кристины с меткой источника (и id партнёра, если есть)
-$('toCar').href='https://max.ru/id261806972222_2_bot?start='+(PID?'v_car_p'+encodeURIComponent(PID):'v_car');
+$('toCar').href='https://max.ru/id261806972222_2_bot'+(PID?'?start=v_car_p'+encodeURIComponent(PID):'');
 </script>
 </body>
 </html>
