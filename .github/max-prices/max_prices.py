@@ -25,7 +25,7 @@ from pathlib import Path
 API = "https://platform-api2.max.ru"
 HERE = Path(__file__).resolve().parent
 KEEP_DAYS = 90  # решение владельца 28.12.2026 (было 40, 50, 60)
-PARSER = 3  # при смене правил разбора увеличить: все посты пересоберутся
+PARSER = 4  # при смене правил разбора увеличить: все посты пересоберутся
 MSK = timezone(timedelta(hours=3))
 WA = "https://wa.me/79198731668?text="
 MAX_URL = "https://max.ru/u/f9LHodD0cOK7cpeRBPFOmUjIttCsyQ-VKmBbz7pZ9Lkpz9ZZQ0b8nF53LlQ"  # личка Алексея в MAX: текст туда не передать, поэтому просто ссылка
@@ -78,6 +78,10 @@ def parse(text):
     ym = re.search(r"\b(19|20)\d{2}\b", year or " ".join(lines[:3]))
     km_raw = field(t, "Пробег")
     km = int(re.sub(r"\D", "", km_raw) or 0) if km_raw and not re.search(r"нов|без пробега", km_raw, re.I) else 0
+    if not km:  # «пробег 52 000 км» / «пробег: 52 тыс. км» в любом месте поста
+        mk = re.search(r"(?i)пробег[^\d\n]{0,25}(\d[\d\s]{1,9})\s*(тыс[.\s]*)?км", t)
+        if mk:
+            km = int(re.sub(r"\D", "", mk[1]) or 0) * (1000 if mk[2] else 1)
     new = bool(re.search(r"нов(ый|ая)|без пробега", km_raw or t[:300], re.I)) and not km
     gear = field(t, "Коробка передач", "Коробка", "КПП")
     drive = field(t, "Привод")
