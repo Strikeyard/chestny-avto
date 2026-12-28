@@ -84,7 +84,8 @@ def parse(text):
     engine = field(t, "Двигатель")
     country = "Корея" if re.search(r"🇰🇷|Коре[яи]", t) else "Киргизия" if re.search(r"Киргиз|🇰🇬", t) else "Китай"
     eng_src = engine or next((l for l in lines if re.search(r"\d\s*л\.?\s*с", l)), "")
-    chips = [x for x in [ym[0] if ym else "", "новая" if new else (f"{km:,} км".replace(",", " ") if km else ""),
+    km_chip = "новая" if new else (f"{km:,} км".replace(",", " ") if km else "пробег уточняйте")
+    chips = [x for x in [ym[0] if ym else "", km_chip,
                          engine_short(eng_src), gear_short(gear), short(drive)] if x]
     return dict(title=title[:60], year=int(ym[0]) if ym else 0, price=price, chips=chips[:5], country=country)
 
@@ -182,7 +183,7 @@ def page(cars):
         chips = "".join(f"<span>{e(x)}</span>" for x in c["chips"])
         brand, _, model = c["title"].partition(" ")
         cards.append(f"""<article class="car" data-price="{c['price']}" data-brand="{e(brand)}" data-model="{e(model)}" data-country="{e(c['country'])}"><div class="ph"><img src="img/{c['id']}.jpg" alt="{e(c['title'])}" loading="lazy"></div>
-<div class="bd"><h2>{e(c['title'])}</h2><div class="chips">{chips}</div><small>Из {e({'Китай': 'Китая', 'Корея': 'Кореи', 'Киргизия': 'Киргизии'}[c['country']])} · под ключ в Ростове</small><div class="pr">{money(c['price'])}</div>
+<div class="bd"><h2>{e(c['title'])}</h2><div class="chips">{chips}</div><small>Из {e({'Китай': 'Китая', 'Корея': 'Кореи', 'Киргизия': 'Киргизии'}[c['country']])}</small><div class="pr">{money(c['price'])}</div>
 <div class="cbtns"><a class="btn" href="{wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="{MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>""")
     body = "\n".join(cards) or '<p class="empty">Сейчас обновляем подборку. Напишите нам — пришлём свежие варианты с ценой.</p>'
     tpl = (HERE / "template.html").read_text(encoding="utf-8")

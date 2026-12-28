@@ -578,7 +578,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="budg reveal">
       <div class="row1"><div><div class="eyebrow">Калькулятор бюджета</div><b id="budg-val">2 500 000 ₽</b></div><a class="btn ghost" href="#quiz" id="budg-cta">Подобрать в этом бюджете →</a></div>
-      <input type="range" id="budg" min="1200000" max="4500000" step="100000" value="2500000" aria-label="Ваш бюджет под ключ">
+      <input type="range" id="budg" min="1200000" max="4500000" step="100000" value="4500000" aria-label="Ваш бюджет под ключ">
       <p class="res" id="budg-res">Считаем свежие машины из канала…</p>
     </div>
     <div class="cases" id="live-cases"><p class="cases-note">Загружаем свежие машины из канала…</p></div>
@@ -1103,7 +1103,7 @@ document.querySelectorAll('input[type=tel]').forEach(inp=>{
     const wa='https://wa.me/79198731668?text='+encodeURIComponent(`Здравствуйте! Интересует ${c.title} за ${rub(c.price)} под ключ — увидел на сайте. Можно подобрать похожую?`);
     return `<article class="case"><div class="pic"><img src="${CENY}img/${esc(c.id)}.jpg" alt="${esc(c.title)}" loading="lazy"></div>`+
       `<div class="body"><h3>${esc(c.title)}</h3><div class="specs">${(c.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`+
-      `<div class="price"><small>Из ${esc(from[c.country]||c.country)} · под ключ</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`};
+      `<div class="price"><small>Из ${esc(from[c.country]||c.country)}</small><b>${rub(c.price)}</b></div><div class="cbtns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Хочу такую →</a><a class="btn ghost" href="${MAX_URL}" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div></div></article>`};
   function render(){
     const budget=+rng.value;
     val.textContent=rub(budget);
@@ -1111,12 +1111,22 @@ document.querySelectorAll('input[type=tel]').forEach(inp=>{
     box.innerHTML=fit.length?fit.slice(0,4).map(card).join(''):'<p class="cases-note">В этом бюджете свежих машин из канала нет — оставьте заявку, подберём под ваш бюджет.</p>';
     res.innerHTML='В бюджет входит <b>'+fit.length+' '+plural(fit.length,['машина','машины','машин'])+'</b> из '+all.length+' свежих — цена уже под ключ в Ростове.';
   }
-  rng.addEventListener('input',render);
+  rng.addEventListener('input',()=>{cancelAnimationFrame(anim);render()});
   cta.addEventListener('click',()=>setInterest('бюджет до '+rub(+rng.value)+' под ключ'));
+  // анимированный ползунок: при загрузке сам двигается к максимуму, до первого касания
+  let anim=0;
+  function animateSlider(){
+    const min=+rng.min,max=+rng.max,t0=performance.now(),dur=1300;
+    rng.value=min;render();
+    (function step(t){const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      rng.value=Math.round((min+(max-min)*e)/100000)*100000;render();
+      if(p<1)anim=requestAnimationFrame(step)})(t0);
+  }
+  rng.addEventListener('pointerdown',()=>cancelAnimationFrame(anim),{once:true});
   fetch(CENY+'prices.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
     all=d.cars||[];
     if(!all.length){box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>';res.textContent='Свежие машины — в разделе цен.';return}
-    render();
+    render();animateSlider();
   }).catch(()=>{box.innerHTML='<p class="cases-note">Свежие машины — в разделе цен и в нашем канале MAX.</p>';res.textContent='Подберём под ваш бюджет — оставьте заявку.'});
 })();
 
