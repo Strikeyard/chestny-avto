@@ -88,7 +88,7 @@ def parse(text):
     engine = field(t, "Двигатель")
     country = "Корея" if re.search(r"🇰🇷|Коре[яи]", t) else "Киргизия" if re.search(r"Киргиз|🇰🇬", t) else "Китай"
     eng_src = engine or next((l for l in lines if re.search(r"\d\s*л\.?\s*с", l)), "")
-    km_chip = "новая" if new else (f"{km:,} км".replace(",", " ") if km else "пробег уточняйте")
+    km_chip = "новая" if new else ""  # пробег в карточках не показываем (решение владельца 28.12.2026)
     chips = [x for x in [ym[0] if ym else "", km_chip,
                          engine_short(eng_src), gear_short(gear), short(drive)] if x]
     return dict(title=title[:60], year=int(ym[0]) if ym else 0, price=price, chips=chips[:5], country=country)
