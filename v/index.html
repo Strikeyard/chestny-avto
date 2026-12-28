@@ -89,6 +89,8 @@ if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block'}
 if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // «Стать партнёром» — на партнёрскую страницу /z с той же меткой
 $('toEarn').href='/z/'+(PID?'?p='+encodeURIComponent(PID):'');
+// Кнопка «Рассчитать авто» — deep link в бота Кристины с меткой источника (и id партнёра, если есть)
+$('toCar').href='https://max.ru/id261806972222_2_bot?start='+(PID?'v_car_p'+encodeURIComponent(PID):'v_car');
 </script>
 </body>
 </html>
