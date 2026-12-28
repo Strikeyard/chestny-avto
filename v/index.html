@@ -84,7 +84,9 @@ const $=id=>document.getElementById(id);
 const pidRaw=new URLSearchParams(location.search).get('p')||'';
 const ls={get(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const PID=/^[A-Za-z0-9_-]{1,40}$/.test(pidRaw)?pidRaw:ls.get('partnerId');
-if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block'}
+if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block';
+// Промокод партнёра для Кристины — замена deep link (у MAX нет смены никнейма, диплинк 404). Решение 2026-12-28.
+$('inviteNote').innerHTML+='<br>Назовите Кристине в чате промокод <b style="letter-spacing:1px">PODAROK-'+encodeURIComponent(PID).toUpperCase()+'</b> — подарок закрепится за вами.'}
 // Переход по личной ссылке: считаем для кабинета партнёра (без заявки и уведомлений)
 if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // «Стать партнёром» — на партнёрскую страницу /z с той же меткой
