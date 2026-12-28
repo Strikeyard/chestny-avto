@@ -3,7 +3,7 @@
 name: Цены из канала MAX
 on:
   schedule:
-    - cron: "17 * * * *"   # каждый час; GitHub иногда запускает с опозданием
+    - cron: "0 8 * * *"    # раз в сутки в 11:00 по Москве (решение владельца 28.12.2026)
   workflow_dispatch:
 permissions:
   contents: write
