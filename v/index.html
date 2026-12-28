@@ -93,7 +93,8 @@ $('toEarn').href='/z/'+(PID?'?p='+encodeURIComponent(PID):'');
 const BOT='https://max.ru/id261806972222_2_bot';
 $('toCar').href=BOT+'?start='+(PID?'v_car_p'+encodeURIComponent(PID):'v_car');
 // Кнопка «Рассчитать авто» — deep link в бота Кристины с меткой источника (и id партнёра, если есть)
-$('toCar').href='https://max.ru/id261806972222_2_bot'+(PID?'?start=v_car_p'+encodeURIComponent(PID):'');
+// ВРЕМЕННО без ?start: deep link 404 до установки никнейма бота (2026-12-28). Метку вернём после.
+$('toCar').href='https://max.ru/id261806972222_2_bot';
 </script>
 </body>
 </html>
