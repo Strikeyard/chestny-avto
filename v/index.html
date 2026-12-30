@@ -86,7 +86,9 @@ const ls={get(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},set
 const PID=/^[A-Za-z0-9_-]{1,40}$/.test(pidRaw)?pidRaw:ls.get('partnerId');
 if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block';
 // Промокод партнёра для Кристины — замена deep link (у MAX нет смены никнейма, диплинк 404). Решение 2026-12-28.
-$('inviteNote').innerHTML+='<br>Скажите Кристине в чате код <b style="letter-spacing:1px">PODAROK-'+encodeURIComponent(PID).toUpperCase()+'</b> — и подарок ваш.'}
+// Промокод партнёра для Кристины — просто цифры кода партнёра (решение владельца 30.12). Старые ссылки с id — PODAROK-<id>.
+const CODE_TXT=/^\d{6}$/.test(PID)?PID:'PODAROK-'+encodeURIComponent(PID).toUpperCase();
+$('inviteNote').innerHTML+='<br>Скажите Кристине в чате код <b style="letter-spacing:1px">'+CODE_TXT+'</b> — и подарок ваш.'}
 // Переход по личной ссылке: считаем для кабинета партнёра (без заявки и уведомлений)
 if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // «Стать партнёром» — на партнёрскую страницу /z с той же меткой
