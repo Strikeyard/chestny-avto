@@ -517,6 +517,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li><a href="kalkulyator-rastamozhki/">Растаможка</a></li>
       <li><a href="#video">Отзывы</a></li>
       <li><a href="#steps">Как работаем</a></li>
+      <li><a href="#vykup">Выкуп авто</a></li>
       <li><a href="#gallery">Выдачи</a></li>
       <li><a href="anketa/">Анкета</a></li>
       <li><a href="#contacts">Контакты</a></li>
@@ -722,6 +723,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </ul>
         <a class="btn" href="https://wa.me/79198731668?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%83%20%D0%B2%20%D0%BA%D1%80%D0%B5%D0%B4%D0%B8%D1%82.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B5%D1%82%D0%B5%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%3F" target="_blank" rel="noopener">Узнать условия кредита →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="vykup" style="padding-top:0">
+  <div class="wrap quiz">
+    <div class="pitch reveal">
+      <div class="eyebrow">Выкуп авто</div>
+      <h2>Выкупим ваш автомобиль — оценка онлайн</h2>
+      <ul class="perks">
+        <li>Оценим по фото и описанию — без поездок по салонам</li>
+        <li>Честная цена по рынку, без «приезжайте — посмотрим»</li>
+        <li>Деньги в день сделки, документы берём на себя</li>
+        <li>Можно в зачёт новой машины из Китая или Кореи — trade-in</li>
+      </ul>
+    </div>
+    <div class="qcard reveal">
+      <form id="vykup-form" class="qform callme" novalidate>
+        <div class="cm-body">
+          <h3>Узнайте цену выкупа</h3>
+          <input name="name" type="text" aria-label="Ваше имя" placeholder="Как вас зовут?" autocomplete="name" required>
+          <input name="phone" type="tel" aria-label="Телефон" placeholder="+7 ___ ___-__-__" autocomplete="tel" inputmode="tel" required>
+          <input name="carinfo" type="text" aria-label="Ваш автомобиль" placeholder="Марка, модель, год, пробег" required>
+          <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <label class="qnote cm-check"><input type="checkbox" name="consent"><span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. Подробнее — в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
+          <button class="btn shine" type="submit" style="justify-content:center">Оценить мой автомобиль →</button>
+          <p class="qnote" style="margin:0">🛡️ Оценка бесплатна и ни к чему не обязывает.</p>
+        </div>
+        <div class="cm-ok"><div class="big"><svg class="ok-ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--amber)" stroke-width="1.8"/><path d="M8 12.4l2.7 2.7L16 9.4" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Заявка принята</h3><p>Скоро перезвоним с номера +7 919 873-16-68 и назовём цену выкупа.</p></div>
+        <div class="cm-fail"><h3>Не получилось отправить</h3><p>Напишите нам — номер уже в сообщении:</p><a class="btn cm-wa" href="https://wa.me/79198731668" target="_blank" rel="noopener">Отправить в WhatsApp →</a> <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOK7cpeRBPFOmUjIttCsyQ-VKmBbz7pZ9Lkpz9ZZQ0b8nF53LlQ" target="_blank" rel="noopener">Написать в MAX</a><p style="margin-top:14px">или позвоните: <a href="tel:+79198731668" style="color:inherit">+7 919 873-16-68</a></p></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1169,14 +1201,17 @@ document.querySelectorAll('form.callme').forEach(f=>{
   // заведомо ложные номера: одна цифра, последовательности, одни нули
   if(/^(\d)\1{9}$/.test(nat)||'01234567890123456789'.includes(nat)||'98765432109876543210'.includes(nat)||/^9?0{9}$/.test(nat)){f.phone.focus();say('Похоже, в номере опечатка — проверьте, пожалуйста');return}
   if(!f.consent.checked){f.consent.focus();say('Отметьте согласие на обработку данных');return}
+  const carField=f.querySelector('input[name=carinfo]');
+  if(carField&&carField.value.trim().length<3){carField.focus();say('Напишите марку, модель и год авто');return}
   if(Date.now()-t0<3000){f.classList.add('ok');return} // бот: показываем «принято», но ничего не отправляем
   if(btn.disabled)return;btn.disabled=true;
-  const where=f.id==='lead'?'низ главной':'блок «Подбор»';
+  const where=f.id==='lead'?'низ главной':f.id==='vykup-form'?'блок «Выкуп»':'блок «Подбор»';
+  const carText=carField?('Выкуп: '+carField.value.trim()):(interest||'Перезвонить — заявка с сайта');
   let ok=false;
   try{
     // text/plain: браузер не делает лишний предварительный запрос к функции
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({
-      kind:'anketa',site:f.site.value,consent:true,phone,name:nm,car:interest||'Перезвонить — заявка с сайта',source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
+      kind:'anketa',site:f.site.value,consent:true,phone,name:nm,car:carText,source:'Сайт, '+where+(location.pathname.includes('/women/')?' (женская версия)':'')})});
     const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok;
   }catch(_){}
   btn.disabled=false;
