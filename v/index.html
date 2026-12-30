@@ -61,7 +61,7 @@ h1 span{color:var(--accent)}
 
   <div class="wrap">
     <div class="pick" role="group" aria-label="Что вам нужно">
-      <a class="choice primary" id="toCar" href="https://clck.ru/3XqMWw" target="_blank" rel="noopener">
+      <a class="choice primary" id="toCar" href="https://max.ru/id261806972222_2_bot" target="_blank" rel="noopener">
         <span class="ic" aria-hidden="true">🚗</span>
         <span><b>Рассчитать машину за минуту</b></span>
         <span class="arr" aria-hidden="true">›</span>
@@ -86,20 +86,18 @@ const pidRaw=new URLSearchParams(location.search).get('p')||'';
 const ls={get(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const PID=/^[A-Za-z0-9_-]{1,40}$/.test(pidRaw)?pidRaw:ls.get('partnerId');
 if(PID){ls.set('partnerId',PID);$('inviteNote').style.display='block';
-// Промокод партнёра для Кристины — замена deep link (у MAX нет смены никнейма, диплинк 404). Решение 2026-12-28.
-// Промокод партнёра для Кристины — просто цифры кода партнёра (решение владельца 30.12). Старые ссылки с id — PODAROK-<id>.
+// Промокод партнёра — ЗАПАСНОЙ вариант атрибуции: основной — диплинк ?start= на кнопке ниже (2026-12-30).
+// Код нужен, если клиент уже запускал бота раньше (bot_started не сработает) — тогда называет код Кристине.
 const CODE_TXT=/^\d{6}$/.test(PID)?PID:'PODAROK-'+encodeURIComponent(PID).toUpperCase();
-$('inviteNote').innerHTML+='<br>Скажите Кристине в чате код <b style="letter-spacing:1px">'+CODE_TXT+'</b> — и подарок ваш.'}
+$('inviteNote').innerHTML+='<br>Подарок закрепится автоматически. Если Кристина не упомянет подарок — просто скажите ей код <b style="letter-spacing:1px">'+CODE_TXT+'</b>.'}
 // Переход по личной ссылке: считаем для кабинета партнёра (без заявки и уведомлений)
 if(PID&&API_URL)fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({kind:'click',pid:PID})}).catch(()=>{});
 // «Стать партнёром» — на партнёрскую страницу /z с той же меткой
 $('toEarn').href='/z/'+(PID?'?p='+encodeURIComponent(PID):'');
-// «Рассчитать авто за 1 минуту» — бот Кристина в MAX; по партнёрской ссылке передаём метку (диплинк ?start=), чтобы клиент сам закрепился за партнёром
+// «Рассчитать авто за 1 минуту» — бот Кристина в MAX; диплинк ?start= передаёт метку партнёра автоматически.
+// Проверено 2026-12-30: страница max.ru/<bot>?start=... открывается (ранее 404). Бот ловит payload в bot_started.
 const BOT='https://max.ru/id261806972222_2_bot';
 $('toCar').href=BOT+'?start='+(PID?'v_car_p'+encodeURIComponent(PID):'v_car');
-// Кнопка «Рассчитать авто» — deep link в бота Кристины с меткой источника (и id партнёра, если есть)
-// ВРЕМЕННО без ?start: deep link 404 до установки никнейма бота (2026-12-28). Метку вернём после.
-$('toCar').href='https://max.ru/id261806972222_2_bot';
 </script>
 </body>
 </html>
