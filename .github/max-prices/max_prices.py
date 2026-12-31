@@ -25,7 +25,7 @@ from pathlib import Path
 API = "https://platform-api2.max.ru"
 HERE = Path(__file__).resolve().parent
 KEEP_DAYS = 90  # решение владельца 28.12.2026 (было 40, 50, 60)
-PARSER = 4  # при смене правил разбора увеличить: все посты пересоберутся
+PARSER = 5  # при смене правил разбора увеличить: все посты пересоберутся (5: многофотные посты одной машины снова берём)
 MSK = timezone(timedelta(hours=3))
 WA = "https://wa.me/79198731668?text="
 MAX_URL = "https://max.ru/u/f9LHodD0cOK7cpeRBPFOmUjIttCsyQ-VKmBbz7pZ9Lkpz9ZZQ0b8nF53LlQ"  # личка Алексея в MAX: текст туда не передать, поэтому просто ссылка
@@ -94,7 +94,7 @@ def parse(text):
     return dict(title=title[:60], year=int(ym[0]) if ym else 0, price=price, chips=chips[:5], country=country)
 
 
-PODBORKA = re.compile(r"(?i)запрос|подборк|\bили\b|до \d+(?:[,.]\d+)?\s*млн|что реально|варианты")
+PODBORKA = re.compile(r"(?i)запрос|подборк|\bили\b|до \d+(?:[,.]\d+)?\s*млн|что реально|что можно|варианты")
 
 
 def car_name(line):
@@ -214,8 +214,14 @@ def run(site, messages, fetch_photos=True):
             continue
         car = parse(body.get("text") or "")
         imgs = [a for a in (body.get("attachments") or []) if a.get("type") == "image" and (a.get("payload") or {}).get("url")]
-        if len(imgs) > 1:  # коллаж из нескольких фото — не пост про одну машину
-            continue
+        if len(imgs) > 1:
+            # несколько фото — норма для поста об одной машине (5–10 фото). Коллаж-подборку
+            # отличаем по первой строке: у поста-продажи там латинская марка (🔥 AUDI Q3…),
+            # у подборки — кириллический вопрос («Что можно привезти…»). Фикс 31.12: раньше
+            # пропускали ВСЕ посты с >1 фото, поэтому каталог опустел до 1 машины.
+            first_line = ((body.get("text") or "").strip().splitlines() or [""])[0]
+            if not re.search(r"[A-Za-z]{3,}", first_line):
+                continue
         url = imgs[0]["payload"]["url"] if imgs else ""
         if not car or not url:
             continue
