@@ -68,6 +68,21 @@ header.scrolled{background:rgba(18,20,23,.85);backdrop-filter:blur(12px);border-
 @media(max-width:900px){.nav ul{display:none}}
 @media(max-width:480px){.nav .btn{display:none}}
 
+/* burger + мобильное меню */
+.burger{display:none;width:46px;height:46px;flex:none;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;position:relative;z-index:70}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger.open span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:22px;transform:rotate(-45deg)}
+@media(max-width:1100px){.burger{display:block}}
+.mmenu{position:fixed;inset:0;z-index:45;background:rgba(18,20,23,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;padding:100px 30px 40px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;overflow-y:auto}
+.mmenu.open{opacity:1;visibility:visible}
+.mmenu a{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;font:800 21px/1.25 Manrope,"Segoe UI",sans-serif;color:var(--text);border-bottom:1px solid var(--line)}
+.mmenu a::after{content:"→";color:var(--accent);font-weight:400}
+.mmenu a.accent{color:var(--accent)}
+@media(max-width:380px){.mmenu a{font-size:19px}}
+
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 0;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:
@@ -524,8 +539,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li><a href="#contacts">Контакты</a></li>
     </ul>
     <a href="#quiz" class="btn">Подобрать авто</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
+<nav class="mmenu" id="mmenu" aria-label="Мобильное меню">
+  <a href="ceny/">Каталог</a>
+  <a href="kalkulyator-rastamozhki/">Растаможка</a>
+  <a href="#video">Отзывы</a>
+  <a href="#steps">Как работаем</a>
+  <a href="#vykup">Выкуп авто</a>
+  <a href="#gallery">Выдачи</a>
+  <a href="anketa/">Анкета</a>
+  <a href="/lk/" class="accent">Кабинет партнёра</a>
+  <a href="#contacts">Контакты</a>
+</nav>
 <div class="progress" id="progress"></div>
 
 <section class="hero">
@@ -1002,6 +1029,12 @@ function onScroll(){
   if(heroReady&&heroBg)heroBg.style.transform='translateY('+Math.min(y*.12,140)+'px)';
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* мобильное меню */
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+function mToggle(o){mmenu.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+burger.addEventListener('click',()=>mToggle(!mmenu.classList.contains('open')));
+mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mToggle(false)));
 
 // Мессенджеры. MAX не открывает чат по номеру — вставьте ссылку на профиль
 // (MAX → Профиль → «Поделиться ссылкой»). Пока пусто, кнопка копирует номер.
