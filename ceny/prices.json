@@ -1,7 +1,32 @@
 {
- "updated": 1798733104942,
+ "updated": 1798820898395,
  "parser": 5,
  "cars": [
+  {
+   "title": "HYUNDAI SONATA DN8",
+   "year": 2023,
+   "price": 3200000,
+   "chips": [
+    "2023"
+   ],
+   "country": "Корея",
+   "id": "midffffbcbea42b1a2201a2d1a684be0b01",
+   "mid": "mid.ffffbcbea42b1a2201a2d1a684be0b01",
+   "ts": 1798813680830
+  },
+  {
+   "title": "TOYOTA LEVIN 185T",
+   "year": 2022,
+   "price": 1937000,
+   "chips": [
+    "2022",
+    "1.2T · 116 л.с."
+   ],
+   "country": "Китай",
+   "id": "midffffbcbea42b1a2201a2d01759955fa5",
+   "mid": "mid.ffffbcbea42b1a2201a2d01759955fa5",
+   "ts": 1798787520917
+  },
   {
    "title": "SKODA KAROQ",
    "year": 2022,
