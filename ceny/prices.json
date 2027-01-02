@@ -1,7 +1,20 @@
 {
- "updated": 1798820898395,
+ "updated": 1798902672107,
  "parser": 5,
  "cars": [
+  {
+   "title": "KIA K3",
+   "year": 2023,
+   "price": 1850000,
+   "chips": [
+    "2023",
+    "1.6 · 123 л.с."
+   ],
+   "country": "Корея",
+   "id": "midffffbcbea42b1a2201a2d5f6a37e6261",
+   "mid": "mid.ffffbcbea42b1a2201a2d5f6a37e6261",
+   "ts": 1798886040446
+  },
   {
    "title": "HYUNDAI SONATA DN8",
    "year": 2023,
@@ -836,20 +849,6 @@
    "id": "midffffbcbea42b1a2201a1102e1fb64d33",
    "mid": "mid.ffffbcbea42b1a2201a1102e1fb64d33",
    "ts": 1791272820662
-  },
-  {
-   "title": "Nissan X-Trail",
-   "year": 2026,
-   "price": 2806000,
-   "chips": [
-    "2026",
-    "новая",
-    "2.0 · 151 л.с."
-   ],
-   "country": "Китай",
-   "id": "midffffbcbea42b1a2201a105e5fef1533f",
-   "mid": "mid.ffffbcbea42b1a2201a105e5fef1533f",
-   "ts": 1791100321521
   }
  ]
 }
